@@ -39,10 +39,12 @@ rechaza una rama que los toque.
 
 Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
 
-1. Comprueba que salen 3–7 criterios comprobables (si no, me lo dice y propone concretar o
-   pasar por spec-plan).
+1. Comprueba que salen 3–7 criterios comprobables **por el agente** (test, comando o salida de
+   una ejecución). Si no, me lo dice y propone concretar o pasar por spec-plan.
 2. Redacta el **encargo**: objetivo, ficheros relevantes, criterios, fuera de alcance, y cómo
-   verificarlo si no es obvio. Propone el nombre de rama.
+   verificarlo si no es obvio. Lo que solo puedo comprobar yo (el móvil, producción) va en una
+   lista aparte, **Verificación humana tras la PR**, que el juez no juzga. Propone el nombre de
+   rama.
 3. **Me lo enseña y espera mi OK.**
 4. Lo lanza según el repo:
 
@@ -80,3 +82,11 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
 - El juez recibe los criterios del agente delegado. Lo que lo protege es que los copia
   literalmente y que yo veo en la PR los mismos criterios que aprobé; con spec, además, el juez
   los compara con la base.
+
+## Por qué los criterios tienen que poder comprobarse sin mí
+
+Probado el 9 dic 2026 (fase O2 del tema 2): el juez, sobre la PR de una spec real, dio
+`CAMBIOS` en tres de cuatro criterios porque su comprobación decía "manual" (mirar el móvil,
+ejecutar la rutina) y solo había tests sustitutos. Tenía razón, y un agente delegado nunca
+habría podido cumplirlos. De ahí la lista aparte de verificación humana.
+

@@ -35,6 +35,12 @@ spec y úsalos así en el juez y en la descripción.
 - Si el encargo no trae 3–7 criterios comprobables, **bloquea** (§8) proponiendo los criterios
   que ves. No los inventes y sigas.
 - Si al trabajar ves que un criterio está mal o es imposible, **bloquea**: no lo ajustes.
+- Cada criterio tiene que poder comprobarlo **tú**: un test, un comando o la salida de una
+  ejecución que puedas lanzar. Lo que solo puede comprobar una persona (mirar el móvil, una
+  ejecución en producción, una cuenta a la que no tienes acceso) va en la lista aparte
+  **Verificación humana tras la PR** del encargo: no lo juzgas, solo lo copias en la PR. Si un
+  criterio normal resulta ser manual, **bloquea** (§8) proponiendo pasarlo a esa lista; no lo
+  marques como cumplido con una prueba sustituta.
 - No edites el texto de los criterios en la spec. De la spec solo tocas su
   sección *Verification* y su línea de estado en `SPECS.md` (§7).
 
@@ -88,8 +94,10 @@ El juez comprueba **criterios y alcance**; los bugs ya los ha buscado `/code-rev
   2. Criterios (copiados del encargo): ✅/❌ con su evidencia.
   3. **Verificación:** qué se ejecutó de §4 — tests · `verify` o ejecución real · `/code-review`
      · juez (veredicto y rondas). Lo que no se hizo, se dice ("ninguna" también vale).
-  4. Tests que ya fallaban, riesgos y lo que debería mirar el revisor.
-  5. Propuestas fuera de alcance, si las hay.
+  4. **Verificación humana pendiente**, copiada del encargo (si la hay): lo que tiene que
+     comprobar el usuario antes o después de mergear.
+  5. Tests que ya fallaban, riesgos y lo que debería mirar el revisor.
+  6. Propuestas fuera de alcance, si las hay.
 
 ## 7. Cerrar
 

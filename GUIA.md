@@ -87,11 +87,12 @@ Para un cambio puntual en la sesión en curso basta una rama normal, sin worktre
 `tarea` se retiró el 9 dic: su código está en el tag `antes-de-retirar-tarea`.
 
 ### `delegar` + `juez` (skill + subagente) 📝
-**Reescrita el 9 dic, sin validar.** Claude Code hace de harness (sesiones con worktree, nube,
+**Reescrita el 9 dic; juez probado a mano (O2), sin delegaciones reales aún.** Claude Code hace de harness (sesiones con worktree, nube,
 Auto-fix, `/code-review`) y `delegar` es **el contrato** del encargo + el juez. Cuando digo
 "delega esto", la sesión redacta el encargo con 3–7 criterios, **me lo enseña y espera mi OK**,
 y lo lanza (sesión de la app o nube). El agente **no puede escribir ni cambiar los criterios**:
-si están mal, se bloquea. Ciclo: código → tests → ejecución real (`verify`) → `/code-review` →
+si están mal, se bloquea. Cada criterio lo tiene que poder comprobar el agente; lo que solo
+puedo comprobar yo va en una lista aparte de **verificación humana tras la PR**. Ciclo: código → tests → ejecución real (`verify`) → `/code-review` →
 juez de criterios y alcance (máx. 3 rondas) → PR draft con su verificación → yo apruebo.
 
 ## 4. Lo que hay instalado en el Mac

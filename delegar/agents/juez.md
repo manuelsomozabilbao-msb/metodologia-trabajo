@@ -25,7 +25,10 @@ criterios, responde `CAMBIOS` con un único punto: "no hay criterios de aceptaci
    su estado. Si la rama cambia criterios, *fuera de alcance*, `REVIEW.md` o las skills de
    verificación sin que el encargo lo pida, es un `CAMBIOS` bloqueante.
 2. `git diff <base>...HEAD --stat`, después el diff completo y `git log <base>..HEAD`.
-3. Para **cada criterio**: ¿se cumple? Busca la evidencia (test que lo cubre, `archivo:línea`,
+3. Para **cada criterio** (salvo los de *Verificación humana tras la PR*, que solo listas como
+   `⏳` sin juzgarlos): ¿se cumple? Si su comprobación exige a una persona y no está en esa
+   lista, es `❌` con la indicación "criterio manual: pasarlo a verificación humana o hacerlo
+   comprobable"; un test sustituto no lo cumple. Busca la evidencia (test que lo cubre, `archivo:línea`,
    salida de un comando). Ejecuta los tests relevantes; no te bastes con que existan.
 4. **Alcance:** ¿hay cambios que ningún criterio pide? ¿Se ha tocado algo del *fuera de
    alcance*?
@@ -41,6 +44,7 @@ VEREDICTO: APROBADO | CAMBIOS
 
 Criterios:
 - [✅|❌] <criterio> — <evidencia: test, archivo:línea o comando y resultado>
+- [⏳] <verificación humana> — no se juzga (si la hay)
 
 Cambios necesarios:            (solo si CAMBIOS; cada uno accionable)
 1. <qué falla> — <dónde> — <qué haría que pasara>
