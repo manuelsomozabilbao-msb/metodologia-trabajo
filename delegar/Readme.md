@@ -64,17 +64,23 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
 
 - **Nube:** allí no existe `~/.claude`. Declarar el plugin en el `.claude/settings.json` del
   repo **no funciona**: la sesión lo ignora (probado el 9 dic, tema 10 A2). Hay que instalarlo
-  en el **script de preparación de un entorno de la nube** sin secretos (por ejemplo,
-  `delegar`), que corre antes de que empiece la sesión:
+  en el **script de preparación de un entorno de la nube** sin secretos, que corre antes de que
+  empiece la sesión. Entorno `delegar` (claude.ai/code → entorno → ajustes), probado el 9 dic:
 
-  ```bash
-  claude plugin marketplace add manuelsomozabilbao-msb/metodologia-trabajo
-  claude plugin install metodologia@metodologia-trabajo
-  ```
+  - **Repositorios:** el repo de trabajo **y** `metodologia-trabajo`. Ambos se clonan en
+    `/home/user/`.
+  - **Script de preparación:** instala desde esa copia local. Desde GitHub
+    (`marketplace add manuelsomozabilbao-msb/metodologia-trabajo`) **falla**, porque el script
+    no tiene credenciales para clonar un repo privado.
 
-  La app de Claude en GitHub necesita acceso también a `metodologia-trabajo` (comprobado: la
-  sesión lo lee). *El script de preparación aún no está probado.* Si falla, la alternativa es
-  copiar la skill y el juez dentro del repo (`.claude/skills/delegar/` y `.claude/agents/juez.md`).
+    ```bash
+    claude plugin marketplace add /home/user/metodologia-trabajo
+    claude plugin install metodologia@metodologia-trabajo
+    ```
+
+  - **Sin secretos** y con la red limitada. Para delegar en otro repo, se añade ese repo al entorno
+    (o se duplica el entorno).
+  - Editar un entorno pide haber iniciado sesión hace poco en claude.ai.
 
 - **Recomendado por repo** (tema 9): una skill `verify` en `.claude/skills/verify` que arranque
   y ejercite el cambio de verdad, y un `REVIEW.md` en la rama base con lo que el juez y

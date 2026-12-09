@@ -104,7 +104,7 @@ juez de criterios y alcance (máx. 3 rondas) → PR draft con su verificación �
 | Skills | `~/.claude/skills/` → `spec-plan`, `proyecto-nuevo` (enlaces a esta carpeta) |
 | Plugin `metodologia` | `delegar` + `juez` desde el marketplace `metodologia-trabajo` (este repo): `/metodologia:delegar`, `metodologia:juez`. Actualizar: `claude plugin marketplace update metodologia-trabajo` y `claude plugin update metodologia@metodologia-trabajo` |
 | GitHub | `gh` autenticado (cuenta `manuelsomozabilbao-msb`), git por HTTPS, identidad noreply |
-| Nube | App de Claude en GitHub con acceso a repos elegidos (github.com/settings/installations) |
+| Nube | App de Claude en GitHub con acceso a repos elegidos (github.com/settings/installations). Entorno `delegar` (sin secretos): repo de trabajo + `metodologia-trabajo`, y su script instala el plugin desde `/home/user/metodologia-trabajo` (ver `delegar/Readme.md`) |
 | Repo de pruebas | `tarea-sandbox` (privado) |
 | Tests de tracking en local | Python 3.13 + pytest |
 
