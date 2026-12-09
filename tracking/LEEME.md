@@ -14,7 +14,7 @@ trabajo nuevo, qué comprueba la CI y cómo se mantiene al día.
    - `P-n` plan y `S-n` spec en construcción (`SPECS.md`, lo rellena la skill spec-plan).
 3. Lo generable se genera y la CI falla si se desfasa.
 4. Enlaces, rutas citadas, IDs y specs se comprueban con tests.
-5. El material de trabajo (specs, `TASK.md`) muere al cerrar: lo que importa queda en la
+5. El material de trabajo (specs, notas de la sesión) muere al cerrar: lo que importa queda en la
    documentación y en `tracking/`.
 
 ## Qué hay en `plantilla/`
