@@ -1,0 +1,42 @@
+┌─────────────────────────────────────────────────┬─────────────────────┐
+│                      Acción                     │       Comando       │
+├─────────────────────────────────────────────────┼─────────────────────┤
+│ Ver ramas disponibles en GitLab                 │ git branch -r       │
+├─────────────────────────────────────────────────┼─────────────────────┤
+│ Empezar tarea nueva (rama nueva o existente)    │ tarea nueva <rama>  │
+├─────────────────────────────────────────────────┼─────────────────────┤
+│ Volver a una tarea existente                    │ tarea abrir <rama>  │
+├─────────────────────────────────────────────────┼─────────────────────┤
+│ Ver qué tareas tengo abiertas                   │ tarea lista         │
+├─────────────────────────────────────────────────┼─────────────────────┤
+│ Subir commits (el 1.º push crea la MR en draft) │ tarea push <rama>   │
+├─────────────────────────────────────────────────┼─────────────────────┤
+│ Traer los cambios de la rama base (rebase)      │ tarea sync <rama>   │
+├─────────────────────────────────────────────────┼─────────────────────┤
+│ Cerrar una tarea (MR ya mergeada)               │ tarea cerrar <rama> │
+└─────────────────────────────────────────────────┴─────────────────────┘
+
+
+2. Chuleta del piloto
+
+# 1. Entrar al repo
+cd "Automatizaciones - Tidart"
+
+# 2. Configurar rama base (una sola vez por repo)
+git config tarea.base develop
+
+# 3. Ver ramas disponibles
+git branch -r
+
+# 4. Crear una tarea (rama nueva o existente)
+tarea nueva feat/mi-tarea
+
+# --- Al día siguiente ---
+tarea lista                    # ¿qué tengo abierto?
+tarea abrir feat/mi-tarea      # retomo la conversación
+
+# --- Antes de pedir revisión o de mergear ---
+tarea sync feat/mi-tarea       # traigo los cambios de la rama base (rebase)
+tarea push feat/mi-tarea       # subo (tras un sync, con --force-with-lease automático)
+
+

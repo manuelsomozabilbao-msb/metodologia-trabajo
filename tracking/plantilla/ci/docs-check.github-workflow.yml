@@ -1,0 +1,14 @@
+# Copy to .github/workflows/docs-check.yml. Same checks as the GitLab job.
+name: docs-check
+on: [push, pull_request]
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pytest
+      - run: python scripts/docs/generate.py --check
+      - run: python -m pytest -q tests/docs

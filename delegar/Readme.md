@@ -1,0 +1,83 @@
+# delegar: una tarea que hace Claude solo y me deja una MR/PR en draft
+
+Cuarta pieza de la metodología. Una tarea **bien definida** (o una spec `S-n`) la lleva un agente
+en segundo plano, en su propia rama: encargo → código → verificación → **juez** → MR/PR en draft.
+Yo solo intervengo dos veces: al aprobar el encargo y al aprobar la PR.
+
+**Qué es y qué no (9 dic 2026).** Claude Code ya hace de *harness*: sesiones en paralelo con su
+worktree, sesiones en la nube, seguimiento de la PR (Auto-fix, `/steward`), revisión de bugs
+(`/code-review`), hooks y `/goal`. `delegar` no repite nada de eso: es **el contrato** del
+encargo (qué es "hecho", cómo se demuestra, cuándo pararse y qué no se hace nunca) y el **juez**
+que lo comprueba. Versión anterior (orquestación propia con `tarea delegar` y `claude --bg`):
+`../.archivo/delegar-2026-11-25/`.
+
+| Fichero | Qué es |
+|---|---|
+| `SKILL.md` | La skill `/delegar`: el ciclo, cuándo bloquearse y lo que nunca hace |
+| `agents/juez.md` | Subagente de solo lectura y contexto limpio: ¿cumple los criterios, respeta el alcance y está demostrado? → `APROBADO` / `CAMBIOS` (máx. 3 rondas) |
+
+## Principio: el cambio no toca sus propias comprobaciones
+
+Tomado del equipo de Claude Code (tema 9 del learning path). Los criterios los fija **mi
+sesión** y los apruebo **yo** antes de lanzar; el agente delegado los copia, no los escribe ni
+los cambia. Si están mal, se bloquea. El juez lee la spec y `REVIEW.md` de la **rama base** y
+rechaza una rama que los toque.
+
+## ¿Delego o no?
+
+```
+¿Puedo escribir 3–7 criterios comprobables?
+  ├─ no  → trabajo con persona en el bucle hasta que se concrete
+  └─ sí  → ¿es una sola pieza?
+             ├─ sí → delegar
+             └─ no → spec-plan primero (P-n → S-n) y delegar cada S-n
+```
+
+## Cómo se usa
+
+### Desde una sesión abierta (lo normal)
+
+Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
+
+1. Comprueba que salen 3–7 criterios comprobables (si no, me lo dice y propone concretar o
+   pasar por spec-plan).
+2. Redacta el **encargo**: objetivo, ficheros relevantes, criterios, fuera de alcance, y cómo
+   verificarlo si no es obvio. Propone el nombre de rama.
+3. **Me lo enseña y espera mi OK.**
+4. Lo lanza según el repo:
+
+| Repo | Cómo se lanza | Seguimiento |
+|---|---|---|
+| GitHub, con el Mac encendido | Sesión nueva de la app, en su propio worktree, con el mensaje `/delegar` + encargo | Fila de la sesión en la app; al terminar, aviso en la sesión que la lanzó |
+| GitHub, con el portátil cerrado | Sesión en la nube (desde la app, claude.ai/code o el móvil) con `/delegar` + encargo | La sesión en la nube y la PR |
+| GitLab (o desde la terminal) | `tarea delegar <rama> @encargo.md` (worktree + `TASK.md` + `claude --bg`) | `tarea lista`, `claude agents`, `TASK.md` |
+
+### Revisión
+
+- La PR llega en draft con criterios, **verificación** (tests · ejecución real · `/code-review`
+  · juez) y riesgos.
+- CI y comentarios de la PR: Auto-fix o `/steward` (GitHub). Aprobar y mergear es siempre mío.
+- `bloqueada`: las preguntas están al final de la sesión o en *Próximos pasos* de `TASK.md`.
+
+## Requisitos
+
+- **Nube:** la skill y el juez tienen que estar **dentro del repo**, porque allí no existe
+  `~/.claude`:
+
+  ```bash
+  mkdir -p .claude/skills .claude/agents
+  cp -R "$HOME/Documents/src/Metodologia_Trabajo/delegar" .claude/skills/delegar
+  rm -rf .claude/skills/delegar/agents && cp "$HOME/Documents/src/Metodologia_Trabajo/delegar/agents/juez.md" .claude/agents/
+  ```
+
+- **Recomendado por repo** (tema 9): una skill `verify` en `.claude/skills/verify` que arranque
+  y ejercite el cambio de verdad, y un `REVIEW.md` en la rama base con lo que el juez y
+  `/code-review` deben mirar.
+
+## Límites
+
+- En local, la sesión necesita el ordenador encendido.
+- La nube no hace push a GitLab: para repos de GitLab, solo modo local con `tarea delegar`.
+- El juez recibe los criterios del agente delegado. Lo que lo protege es que los copia
+  literalmente y que yo veo en la PR los mismos criterios que aprobé; con spec, además, el juez
+  los compara con la base.

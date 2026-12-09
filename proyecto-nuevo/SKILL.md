@@ -1,0 +1,122 @@
+---
+name: proyecto-nuevo
+description: Arranca un proyecto nuevo de punta a punta — carpeta local, repo privado en el GitHub del usuario, preparado para trabajar con `tarea` (worktrees) y con la metodología de tracking montada y su CI en verde. Usar cuando el usuario diga que empieza o crea un proyecto ("empezamos el proyecto X", "crea un proyecto para…", "arranca un repo nuevo"). No usar para repos que ya existen (ahí el tracking se propone, no se impone) ni para carpetas de pruebas o notas.
+---
+
+# proyecto-nuevo
+
+Resultado: un repo en `github.com/<usuario>/<nombre>` y su carpeta local, en el que funcionan
+`tarea nueva` / `tarea push` desde el primer minuto y la CI de tracking pasa. Decisiones fijas
+(acordadas con el usuario): **repo privado** salvo que diga público, **solo `main`**
+(`tarea.base = main`), **la ubicación se pregunta cada vez**.
+
+## 0. Datos (una sola pregunta, con propuestas)
+
+Reúne, proponiendo lo que puedas deducir de lo que ya ha dicho:
+
+- **Nombre** en kebab-case (será carpeta y repo).
+- **Descripción** de una línea (repo, `README.md` y párrafo del `CLAUDE.md`).
+- **Ubicación:** propón una según el ámbito, mirando las carpetas de `~/Documents/src/`
+  (`Havas/`, `formacion_master/`, `oportunidades_freelance/`…), y que la confirme.
+- **Stack**, si lo sabe (lenguaje/framework): decide el `.gitignore` y las carpetas de primer
+  nivel que revisará `test_doc_links.py`. Si no lo sabe, `.gitignore` genérico y se ajusta luego.
+- Público solo si lo pide.
+
+Antes de crear nada comprueba que no existen ni la carpeta ni `gh repo view <nombre>`. Si
+existe alguno, para y pregunta.
+
+## 1. Carpeta y git
+
+```bash
+mkdir -p "<ubicación>/<nombre>" && cd "<ubicación>/<nombre>"
+git init -b main
+```
+
+- `README.md`: título, descripción y una sección *Desarrollo* con "ver `docs/README.md`".
+- `.gitignore` del stack (Python: `__pycache__/`, `.venv/`, `.pytest_cache/`, `.env`; Node:
+  `node_modules/`, `dist/`, `.env`; siempre `.DS_Store`). `.worktrees/` y `TASK.md` **no** van
+  aquí: `tarea` los excluye en `.git/info/exclude`.
+
+## 2. Tracking (siguiendo `~/Documents/src/Metodologia_Trabajo/tracking/LEEME.md`)
+
+```bash
+rsync -a --ignore-existing "$HOME/Documents/src/Metodologia_Trabajo/tracking/plantilla/" .
+mkdir -p .github/workflows && mv ci/docs-check.github-workflow.yml .github/workflows/docs-check.yml && rm -rf ci
+```
+
+- `tests/docs/test_doc_links.py`: ajusta en `_REPO_PATH` las carpetas de primer nivel al stack
+  (por defecto `docs|src|scripts|tests`).
+- `CLAUDE.md`: sustituye el comentario del primer párrafo por qué es el proyecto (la
+  descripción, ampliada con lo que haya contado el usuario).
+- Ejemplos `F-1` / `T-1`: si el usuario ha mencionado ya una acción o decisión pendiente, que
+  sea la primera entrada real (con ID 1, "next free ID" en 2); si no, borra el ejemplo, deja
+  *Open* vacío y pon el "next free ID" en **1** (en un repo nuevo el ejemplo nunca se llegó a
+  usar; `test_tracking_ids.py` exige mayor ID + 1).
+- Verifica: `git add -A && python3 scripts/docs/generate.py && python3 -m pytest -q tests/docs`.
+  Mira el código de salida de pytest (no lo pases por una tubería que lo oculte). Si falla,
+  corrige antes de seguir.
+
+Commit: `Arranque del proyecto: README, .gitignore y metodología de tracking`.
+
+## 3. Repo en GitHub
+
+```bash
+gh repo create <nombre> --private --description "<descripción>" --source . --remote origin --push
+```
+
+(`--public` solo si lo pidió.) Es el único push directo a `main`: a partir de aquí, todo por
+rama y PR.
+
+## 4. Preparado para `tarea`
+
+```bash
+git remote set-head origin --auto          # origin/HEAD → main
+git config tarea.base main
+gh repo edit --delete-branch-on-merge      # equivalente al remove_source_branch de GitLab
+```
+
+Comprueba en una shell con `tareas.zsh` cargado que `tarea lista` responde sin error.
+
+## 5. CI en GitHub
+
+`gh run watch` sobre la ejecución de `docs-check` del primer push (o `gh run list` si ya
+terminó). Si falla, `gh run view --log-failed`, corrige, commit y push a `main` (aún es el
+arranque). No des el proyecto por creado con la CI en rojo.
+
+## 6. Cierre
+
+Resumen breve al usuario:
+
+- Ruta local y enlace del repo.
+- Qué se ha montado (tracking + CI en verde, `tarea` lista, rama base `main`).
+- Cómo empezar: `cd <ruta> && tarea nueva <rama>`, o trabajar directamente en la sesión.
+- **Recordatorio**, solo si quiere delegar en la nube: añadir el repo a la app de Claude en
+  github.com/settings/installations (no se puede automatizar).
+
+## Variante: partir de un repo existente (plantilla o framework ajeno)
+
+Cuando el proyecto nace de otro repo (p. ej. un framework que recomienda "copia privada con
+`upstream`"). Aprendido en el piloto F-2 (`agente-empleo-claude`, 25 nov 2026):
+
+- **No es un fork**: los forks de repos públicos son públicos. `git clone <original>`, luego
+  `git remote rename origin upstream`, `git remote set-url --push upstream NO_PUSH_AL_ORIGINAL`
+  y `gh repo create … --private --source . --remote origin --push` + `gh repo set-default`.
+- **Conserva la rama por defecto del original** (p. ej. `master`): sus workflows suelen filtrar
+  por ella. `tarea.base` = esa rama.
+- **Lee sus reglas antes de añadir nada**: su `CLAUDE.md`, su CI y sus tests. Pasa **su** suite
+  completa además de `tests/docs` y los comandos que ejecute su CI; sus tests pueden vigilar
+  lo que añadas (en el piloto: workflows con acciones fijadas a SHA y `persist-credentials:
+  false`).
+- **Tracking fusionado, no impuesto**: `rsync --ignore-existing`; su `CLAUDE.md` no se
+  sustituye, se le añade al final una sección corta que enruta a `docs/README.md`.
+  `test_doc_links.py` se limita a la documentación propia (`_SCOPE = ("docs/", "CLAUDE.md")`):
+  la del original puede usar enlaces que solo resuelven en GitHub.
+- El `docs-check.yml` se escribe al estilo de sus workflows (mismas acciones fijadas,
+  `permissions: contents: read`).
+- Primeras entradas reales en `T-n`/`F-n` con lo que el usuario ya sabe que falta.
+
+## Nunca
+
+- Sobrescribir una carpeta o un repo existentes.
+- Crear el repo público sin que lo pida.
+- Saltarse la verificación de tests o de CI.

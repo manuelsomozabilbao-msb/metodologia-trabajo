@@ -1,0 +1,13 @@
+# Paste into .gitlab-ci.yml (adjust image/stage). Fails the pipeline when a generated document
+# is stale, a link is broken, a cited path is missing, or a tracking ID is reused.
+docs:check:
+  stage: test
+  image: python:3.12-slim
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git > /dev/null
+    - pip install -q pytest
+  script:
+    - python scripts/docs/generate.py --check
+    - python -m pytest -q tests/docs
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "merge_request_event"'
