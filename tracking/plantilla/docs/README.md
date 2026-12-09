@@ -30,7 +30,7 @@ through the same questions. Most changes answer "no" to all of them and touch no
 | Does it change how the system is built, run or deployed? | The matching page in `architecture/`, `operations/` or `guides/` |
 | Does it leave something to do that waits on someone else? | An `F-n` in [`tracking/FOLLOW_UPS.md`](tracking/FOLLOW_UPS.md) |
 
-A task's own notes (a worktree's `TASK.md`, a conversation) are not documentation: what must
+A task's own notes (a conversation, a scratch file) are not documentation: what must
 outlive the task moves here before the task is closed.
 
 ### Plans and specs
@@ -44,7 +44,7 @@ architecture and CI are already documented goes straight to code.
 3. **Spec** (`S-n`, `DRAFT`) — goal, out of scope, acceptance criteria (each with the command
    or test that checks it). Decisions it cannot take become `T-n`, linked.
 4. **Review** (`APPROVED`) — a human approves; then each spec gets its implementation steps.
-5. **Build** (`IN PROGRESS`) — on a branch or worktree (`TASK.md` says `Spec: S-n`), or
+5. **Build** (`IN PROGRESS`) — on a branch or worktree (the branch or PR cites `S-n`), or
    delegated. The spec's out of scope is binding.
 6. **Verify** (`VERIFIED`) — every criterion checked and recorded in the spec.
 7. **Close** (`CLOSED`) — lasting knowledge moves to `architecture/`, `guides/` or

@@ -15,7 +15,7 @@ bugs en general la hace `/code-review`; tú solo miras bugs cuando rompen un cri
 ## Entrada
 
 Te pasan la rama base, los criterios de aceptación y el *fuera de alcance*, y la ruta de la
-spec si la hay. Si falta algo, búscalo en `TASK.md` (raíz del worktree) o en la spec. Si no hay
+spec si la hay. Si falta algo, búscalo en la spec o en la descripción de la PR. Si no hay
 criterios, responde `CAMBIOS` con un único punto: "no hay criterios de aceptación comprobables".
 
 ## Proceso

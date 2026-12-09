@@ -1,14 +1,14 @@
 ---
 name: proyecto-nuevo
-description: Arranca un proyecto nuevo de punta a punta — carpeta local, repo privado en el GitHub del usuario, preparado para trabajar con `tarea` (worktrees) y con la metodología de tracking montada y su CI en verde. Usar cuando el usuario diga que empieza o crea un proyecto ("empezamos el proyecto X", "crea un proyecto para…", "arranca un repo nuevo"). No usar para repos que ya existen (ahí el tracking se propone, no se impone) ni para carpetas de pruebas o notas.
+description: Arranca un proyecto nuevo de punta a punta — carpeta local, repo privado en el GitHub del usuario, preparado para trabajar con sesiones de Claude Code en worktrees y con la metodología de tracking montada y su CI en verde. Usar cuando el usuario diga que empieza o crea un proyecto ("empezamos el proyecto X", "crea un proyecto para…", "arranca un repo nuevo"). No usar para repos que ya existen (ahí el tracking se propone, no se impone) ni para carpetas de pruebas o notas.
 ---
 
 # proyecto-nuevo
 
-Resultado: un repo en `github.com/<usuario>/<nombre>` y su carpeta local, en el que funcionan
-`tarea nueva` / `tarea push` desde el primer minuto y la CI de tracking pasa. Decisiones fijas
-(acordadas con el usuario): **repo privado** salvo que diga público, **solo `main`**
-(`tarea.base = main`), **la ubicación se pregunta cada vez**.
+Resultado: un repo en `github.com/<usuario>/<nombre>` y su carpeta local, listo para trabajar
+por rama y PR (también en sesiones de Claude Code con worktree) y con la CI de tracking en
+verde. Decisiones fijas (acordadas con el usuario): **repo privado** salvo que diga público,
+**solo `main`**, **la ubicación se pregunta cada vez**.
 
 ## 0. Datos (una sola pregunta, con propuestas)
 
@@ -34,8 +34,10 @@ git init -b main
 
 - `README.md`: título, descripción y una sección *Desarrollo* con "ver `docs/README.md`".
 - `.gitignore` del stack (Python: `__pycache__/`, `.venv/`, `.pytest_cache/`, `.env`; Node:
-  `node_modules/`, `dist/`, `.env`; siempre `.DS_Store`). `.worktrees/` y `TASK.md` **no** van
-  aquí: `tarea` los excluye en `.git/info/exclude`.
+  `node_modules/`, `dist/`, `.env`; siempre `.DS_Store`).
+- Si el proyecto usa `.env` u otros ficheros ignorados que hacen falta para arrancar,
+  `.worktreeinclude` con esos patrones (sintaxis de `.gitignore`): Claude Code los copia a cada
+  worktree que crea. Solo ficheros pequeños, nunca `node_modules`.
 
 ## 2. Tracking (siguiendo `~/Documents/src/Metodologia_Trabajo/tracking/LEEME.md`)
 
@@ -67,15 +69,12 @@ gh repo create <nombre> --private --description "<descripción>" --source . --re
 (`--public` solo si lo pidió.) Es el único push directo a `main`: a partir de aquí, todo por
 rama y PR.
 
-## 4. Preparado para `tarea`
+## 4. Ajustes del repo
 
 ```bash
 git remote set-head origin --auto          # origin/HEAD → main
-git config tarea.base main
-gh repo edit --delete-branch-on-merge      # equivalente al remove_source_branch de GitLab
+gh repo edit --delete-branch-on-merge      # las ramas de las PRs se borran al mergear
 ```
-
-Comprueba en una shell con `tareas.zsh` cargado que `tarea lista` responde sin error.
 
 ## 5. CI en GitHub
 
@@ -88,8 +87,9 @@ arranque). No des el proyecto por creado con la CI en rojo.
 Resumen breve al usuario:
 
 - Ruta local y enlace del repo.
-- Qué se ha montado (tracking + CI en verde, `tarea` lista, rama base `main`).
-- Cómo empezar: `cd <ruta> && tarea nueva <rama>`, o trabajar directamente en la sesión.
+- Qué se ha montado (tracking + CI en verde, rama base `main`).
+- Cómo empezar: una sesión de Claude Code en esa carpeta (con worktree si va a haber trabajo en
+  paralelo), o seguir en la sesión actual con una rama.
 - **Recordatorio**, solo si quiere delegar en la nube: añadir el repo a la app de Claude en
   github.com/settings/installations (no se puede automatizar).
 
@@ -102,7 +102,7 @@ Cuando el proyecto nace de otro repo (p. ej. un framework que recomienda "copia 
   `git remote rename origin upstream`, `git remote set-url --push upstream NO_PUSH_AL_ORIGINAL`
   y `gh repo create … --private --source . --remote origin --push` + `gh repo set-default`.
 - **Conserva la rama por defecto del original** (p. ej. `master`): sus workflows suelen filtrar
-  por ella. `tarea.base` = esa rama.
+  por ella.
 - **Lee sus reglas antes de añadir nada**: su `CLAUDE.md`, su CI y sus tests. Pasa **su** suite
   completa además de `tests/docs` y los comandos que ejecute su CI; sus tests pueden vigilar
   lo que añadas (en el piloto: workflows con acciones fijadas a SHA y `persist-credentials:

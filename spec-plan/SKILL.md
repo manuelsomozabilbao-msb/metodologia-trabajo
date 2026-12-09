@@ -18,7 +18,7 @@ Plantillas: `templates/plan.md` y `templates/spec.md`, junto a este fichero.
   tracking desde `~/Documents/src/Metodologia_Trabajo/tracking/plantilla/`
   (siguiendo su `LEEME.md`). Sin tracking, no escribas specs sueltas.
 - **¿Hace falta?** Si el cambio es pequeño o está bien entendido y el proyecto ya tiene su
-  arquitectura y su CI documentadas, dilo y propón ir directo al código (o a `tarea nueva`). Spec
+  arquitectura y su CI documentadas, dilo y propón ir directo al código. Spec
   solo cuando hay que definir: varias piezas, alcance difuso o trabajo que se va a delegar.
 
 ## 1. Baja la necesidad (`DRAFT`)
@@ -47,7 +47,8 @@ una spec con una `T-n` que la bloquee.
 
 - Respeta el orden y las dependencias del plan.
 - Estado `IN PROGRESS` y rama o MR en la entrada.
-- Con worktrees: `tarea nueva <rama>` y en su `TASK.md`, `Spec: S-n`.
+- En una sesión con worktree ("trabaja la S-n") o delegada ("delega la S-n"): la rama y la PR
+  citan `S-n`.
 - El *Out of scope* de la spec es vinculante: lo que surja fuera de él es otra spec, una `F-n` o
   una `T-n`, no se hace en esta.
 

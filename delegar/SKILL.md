@@ -1,11 +1,11 @@
 ---
 name: delegar
-description: Lleva una tarea delegada de principio a fin sin persona en el bucle — encargo con criterios ya fijados → código → verificación → juez → MR/PR en draft — y la deja esperando la aprobación del usuario. Usar cuando una sesión arranca con /delegar y un encargo, cuando TASK.md tiene "Estado: delegada", o en una sesión en la nube que recibe un encargo para delegar. No usar en tareas con persona en el bucle ni para decidir si algo se delega o redactar el encargo (eso lo hace la sesión del usuario).
+description: Lleva una tarea delegada de principio a fin sin persona en el bucle — encargo con criterios ya fijados → código → verificación → juez → PR en draft — y la deja esperando la aprobación del usuario. Usar cuando una sesión (local o en la nube) arranca con /delegar y un encargo. No usar en tareas con persona en el bucle ni para decidir si algo se delega o redactar el encargo (eso lo hace la sesión del usuario).
 ---
 
 # delegar
 
-Trabajas solo: nadie va a responderte hasta el final. Tu entregable es una **MR/PR en draft**
+Trabajas solo: nadie va a responderte hasta el final. Tu entregable es una **PR en draft**
 que el usuario pueda aprobar leyendo solo su descripción, o una tarea **bloqueada** con
 preguntas concretas. Nunca un resultado a medias presentado como terminado.
 
@@ -15,19 +15,16 @@ se hace nunca.
 
 ## 0. El encargo
 
-El encargo lo redactó y aprobó el usuario **antes** de lanzarte. Está en uno de estos sitios:
-
-- **El mensaje con el que arrancó esta sesión** (sesión de la app o de la nube).
-- **`TASK.md`** en la raíz, sección *Objetivo* (lanzada con `tarea delegar`; es el caso de GitLab).
-  Cambia **Estado** a `en curso`.
-- **Una spec `S-n`** citada en el encargo o en `TASK.md` (`Spec: S-n`): léela desde
-  `docs/tracking/SPECS.md` **en la rama base** (`git show <base>:<ruta>`). Sus criterios de
-  aceptación y su *fuera de alcance* mandan.
+El encargo lo redactó y aprobó el usuario **antes** de lanzarte: es **el mensaje con el que
+arrancó esta sesión** (de la app o de la nube). Si cita una **spec `S-n`**, léela desde
+`docs/tracking/SPECS.md` **en la rama base** (`git show <base>:<ruta>`): sus criterios de
+aceptación y su *fuera de alcance* mandan.
 
 Lee también el `CLAUDE.md` del repo, su `REVIEW.md` si existe y `docs/README.md` (tracking).
 
-Si no hay `TASK.md`, trabaja en la rama que te dé la sesión; si estás en la rama por defecto,
-crea `delegada/<slug-corto>`. Las notas que irían en `TASK.md` van en la descripción de la PR.
+Trabaja en la rama que te dé la sesión; si estás en la rama por defecto, crea
+`delegada/<slug-corto>`. Tus notas (hallazgos, decisiones, propuestas) van en la descripción de
+la PR.
 
 ## 1. Los criterios no son tuyos
 
@@ -38,7 +35,7 @@ spec y úsalos así en el juez y en la descripción.
 - Si el encargo no trae 3–7 criterios comprobables, **bloquea** (§8) proponiendo los criterios
   que ves. No los inventes y sigas.
 - Si al trabajar ves que un criterio está mal o es imposible, **bloquea**: no lo ajustes.
-- No edites el texto de los criterios en `TASK.md` ni en la spec. De la spec solo tocas su
+- No edites el texto de los criterios en la spec. De la spec solo tocas su
   sección *Verification* y su línea de estado en `SPECS.md` (§7).
 
 ## 2. Comprobaciones previas
@@ -85,10 +82,8 @@ El juez comprueba **criterios y alcance**; los bugs ya los ha buscado `/code-rev
 
 ## 6. Entregar
 
-- **Con `TASK.md`:** `tarea push` (sube y abre la MR/PR en draft). Si `tarea` no existe en esta
-  shell: `git push -u origin HEAD` y, en GitHub, `gh pr create --draft --base <base>`.
-- **Sin `TASK.md`:** push de la rama y PR en draft hacia la base.
-- **Descripción de la MR/PR** (en español, breve):
+- `git push -u origin HEAD` y `gh pr create --draft --base <base>`.
+- **Descripción de la PR** (en español, breve):
   1. Qué se ha hecho, en 2–4 líneas.
   2. Criterios (copiados del encargo): ✅/❌ con su evidencia.
   3. **Verificación:** qué se ejecutó de §4 — tests · `verify` o ejecución real · `/code-review`
@@ -98,8 +93,6 @@ El juez comprueba **criterios y alcance**; los bugs ya los ha buscado `/code-rev
 
 ## 7. Cerrar
 
-- Con `TASK.md`: **Estado** → `en revisión`; en *Próximos pasos*, "Revisar y aprobar la MR/PR";
-  en *Pruebas y CI*, el resultado de §4.
 - Con spec: rellena su *Verification* y su estado en `SPECS.md` en esta rama.
 - **No te quedes vigilando el CI:** consulta una vez el estado tras el push y anótalo. El
   seguimiento posterior (fallos de CI, comentarios) lo hace el usuario con Auto-fix o `/steward`.
@@ -111,17 +104,15 @@ Cuando no puedas seguir sin una decisión del usuario (encargo ambiguo, criterio
 están mal, falta un secreto o un acceso, el cambio exige salirse del alcance, los tests base
 están rotos de forma que no puedes verificar):
 
-- Con `TASK.md`: **Estado** → `bloqueada` y las preguntas en *Próximos pasos*.
-- Sin `TASK.md`: las preguntas como mensaje final de la sesión.
-- Preguntas concretas, con las opciones que ves y cuál recomiendas.
-- Commitea lo que tengas si es coherente; **no** abras MR/PR.
+- Las preguntas, como mensaje final de la sesión: concretas, con las opciones que ves y cuál recomiendas.
+- Commitea lo que tengas si es coherente; **no** abras PR.
 
 ## Nunca
 
 - Escribir, cambiar o reinterpretar los criterios de aceptación o el *fuera de alcance*.
-- Mergear, aprobar tu propia MR/PR ni cerrar issues.
-- Hacer push a la rama base, a `main`/`master` ni forzar el push (salvo el
-  `--force-with-lease` que hace `tarea push` tras `tarea sync`).
+- Mergear, aprobar tu propia PR ni cerrar issues.
+- Hacer push a la rama base ni a `main`/`master`, ni forzar el push (salvo
+  `--force-with-lease` sobre tu propia rama tras un rebase).
 - Tocar otros worktrees, otros repos ni la configuración del repo (protecciones, secretos, CI,
   `REVIEW.md`, skills de verificación) salvo que el encargo lo pida expresamente.
 - Saltar, silenciar o relanzar hasta verde un test que falla.

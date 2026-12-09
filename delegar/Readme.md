@@ -1,7 +1,7 @@
-# delegar: una tarea que hace Claude solo y me deja una MR/PR en draft
+# delegar: una tarea que hace Claude solo y me deja una PR en draft
 
 Cuarta pieza de la metodología. Una tarea **bien definida** (o una spec `S-n`) la lleva un agente
-en segundo plano, en su propia rama: encargo → código → verificación → **juez** → MR/PR en draft.
+en segundo plano, en su propia rama: encargo → código → verificación → **juez** → PR en draft.
 Yo solo intervengo dos veces: al aprobar el encargo y al aprobar la PR.
 
 **Qué es y qué no (9 dic 2026).** Claude Code ya hace de *harness*: sesiones en paralelo con su
@@ -9,7 +9,7 @@ worktree, sesiones en la nube, seguimiento de la PR (Auto-fix, `/steward`), revi
 (`/code-review`), hooks y `/goal`. `delegar` no repite nada de eso: es **el contrato** del
 encargo (qué es "hecho", cómo se demuestra, cuándo pararse y qué no se hace nunca) y el **juez**
 que lo comprueba. Versión anterior (orquestación propia con `tarea delegar` y `claude --bg`):
-`../.archivo/delegar-2026-11-25/`.
+tag `antes-de-retirar-tarea` del repo.
 
 | Fichero | Qué es |
 |---|---|
@@ -50,14 +50,13 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
 |---|---|---|
 | GitHub, con el Mac encendido | Sesión nueva de la app, en su propio worktree, con el mensaje `/delegar` + encargo | Fila de la sesión en la app; al terminar, aviso en la sesión que la lanzó |
 | GitHub, con el portátil cerrado | Sesión en la nube (desde la app, claude.ai/code o el móvil) con `/delegar` + encargo | La sesión en la nube y la PR |
-| GitLab (o desde la terminal) | `tarea delegar <rama> @encargo.md` (worktree + `TASK.md` + `claude --bg`) | `tarea lista`, `claude agents`, `TASK.md` |
 
 ### Revisión
 
 - La PR llega en draft con criterios, **verificación** (tests · ejecución real · `/code-review`
   · juez) y riesgos.
 - CI y comentarios de la PR: Auto-fix o `/steward` (GitHub). Aprobar y mergear es siempre mío.
-- `bloqueada`: las preguntas están al final de la sesión o en *Próximos pasos* de `TASK.md`.
+- Bloqueada: las preguntas están al final de la sesión.
 
 ## Requisitos
 
@@ -77,7 +76,7 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
 ## Límites
 
 - En local, la sesión necesita el ordenador encendido.
-- La nube no hace push a GitLab: para repos de GitLab, solo modo local con `tarea delegar`.
+- Solo repos de GitHub (la metodología ya no cubre GitLab).
 - El juez recibe los criterios del agente delegado. Lo que lo protege es que los copia
   literalmente y que yo veo en la PR los mismos criterios que aprobé; con spec, además, el juez
   los compara con la base.
