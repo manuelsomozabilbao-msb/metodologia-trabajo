@@ -1,8 +1,0 @@
-{
-  "extraKnownMarketplaces": {
-    "metodologia-trabajo": {
-      "source": { "source": "github", "repo": "manuelsomozabilbao-msb/metodologia-trabajo" }
-    }
-  },
-  "enabledPlugins": { "metodologia@metodologia-trabajo": true }
-}

@@ -62,23 +62,19 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
 
 ## Requisitos
 
-- **Nube:** allí no existe `~/.claude`, así que el repo declara el plugin `metodologia` en su
-  `.claude/settings.json` y la sesión lo instala al abrirlo (la app de Claude en GitHub necesita
-  acceso también a `metodologia-trabajo`, que es privado):
+- **Nube:** allí no existe `~/.claude`. Declarar el plugin en el `.claude/settings.json` del
+  repo **no funciona**: la sesión lo ignora (probado el 9 dic, tema 10 A2). Hay que instalarlo
+  en el **script de preparación de un entorno de la nube** sin secretos (por ejemplo,
+  `delegar`), que corre antes de que empiece la sesión:
 
-  ```json
-  {
-    "extraKnownMarketplaces": {
-      "metodologia-trabajo": {
-        "source": { "source": "github", "repo": "manuelsomozabilbao-msb/metodologia-trabajo" }
-      }
-    },
-    "enabledPlugins": { "metodologia@metodologia-trabajo": true }
-  }
+  ```bash
+  claude plugin marketplace add manuelsomozabilbao-msb/metodologia-trabajo
+  claude plugin install metodologia@metodologia-trabajo
   ```
 
-  *Por probar en la nube (tema 10, A2).* Si no carga, la alternativa es copiar la skill y el
-  juez dentro del repo (`.claude/skills/delegar/` y `.claude/agents/juez.md`).
+  La app de Claude en GitHub necesita acceso también a `metodologia-trabajo` (comprobado: la
+  sesión lo lee). *El script de preparación aún no está probado.* Si falla, la alternativa es
+  copiar la skill y el juez dentro del repo (`.claude/skills/delegar/` y `.claude/agents/juez.md`).
 
 - **Recomendado por repo** (tema 9): una skill `verify` en `.claude/skills/verify` que arranque
   y ejercite el cambio de verdad, y un `REVIEW.md` en la rama base con lo que el juez y
