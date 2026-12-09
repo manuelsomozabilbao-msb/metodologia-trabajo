@@ -13,7 +13,7 @@ tag `antes-de-retirar-tarea` del repo.
 
 | Fichero | Qué es |
 |---|---|
-| `SKILL.md` | La skill `/delegar`: el ciclo, cuándo bloquearse y lo que nunca hace |
+| `SKILL.md` | La skill `/delegar` (con el plugin, `/metodologia:delegar`): el ciclo, cuándo bloquearse y lo que nunca hace |
 | `agents/juez.md` | Subagente de solo lectura y contexto limpio: ¿cumple los criterios, respeta el alcance y está demostrado? → `APROBADO` / `CAMBIOS` (máx. 3 rondas) |
 
 ## Principio: el cambio no toca sus propias comprobaciones
@@ -50,8 +50,8 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
 
 | Repo | Cómo se lanza | Seguimiento |
 |---|---|---|
-| GitHub, con el Mac encendido | Sesión nueva de la app, en su propio worktree, con el mensaje `/delegar` + encargo | Fila de la sesión en la app; al terminar, aviso en la sesión que la lanzó |
-| GitHub, con el portátil cerrado | Sesión en la nube (desde la app, claude.ai/code o el móvil) con `/delegar` + encargo | La sesión en la nube y la PR |
+| GitHub, con el Mac encendido | Sesión nueva de la app, en su propio worktree, con el mensaje `/metodologia:delegar` + encargo | Fila de la sesión en la app; al terminar, aviso en la sesión que la lanzó |
+| GitHub, con el portátil cerrado | Sesión en la nube (desde la app, claude.ai/code o el móvil) con `/metodologia:delegar` + encargo | La sesión en la nube y la PR |
 
 ### Revisión
 
@@ -62,14 +62,23 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
 
 ## Requisitos
 
-- **Nube:** la skill y el juez tienen que estar **dentro del repo**, porque allí no existe
-  `~/.claude`:
+- **Nube:** allí no existe `~/.claude`, así que el repo declara el plugin `metodologia` en su
+  `.claude/settings.json` y la sesión lo instala al abrirlo (la app de Claude en GitHub necesita
+  acceso también a `metodologia-trabajo`, que es privado):
 
-  ```bash
-  mkdir -p .claude/skills .claude/agents
-  cp -R "$HOME/Documents/src/Metodologia_Trabajo/delegar" .claude/skills/delegar
-  rm -rf .claude/skills/delegar/agents && cp "$HOME/Documents/src/Metodologia_Trabajo/delegar/agents/juez.md" .claude/agents/
+  ```json
+  {
+    "extraKnownMarketplaces": {
+      "metodologia-trabajo": {
+        "source": { "source": "github", "repo": "manuelsomozabilbao-msb/metodologia-trabajo" }
+      }
+    },
+    "enabledPlugins": { "metodologia@metodologia-trabajo": true }
+  }
   ```
+
+  *Por probar en la nube (tema 10, A2).* Si no carga, la alternativa es copiar la skill y el
+  juez dentro del repo (`.claude/skills/delegar/` y `.claude/agents/juez.md`).
 
 - **Recomendado por repo** (tema 9): una skill `verify` en `.claude/skills/verify` que arranque
   y ejercite el cambio de verdad, y un `REVIEW.md` en la rama base con lo que el juez y

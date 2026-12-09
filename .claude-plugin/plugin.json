@@ -1,0 +1,7 @@
+{
+  "name": "metodologia",
+  "version": "0.1.0",
+  "description": "Mi metodología de trabajo con Claude Code: delegar (contrato del encargo + juez).",
+  "skills": ["./delegar"],
+  "agents": ["./delegar/agents/juez.md"]
+}
