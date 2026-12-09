@@ -1,0 +1,11 @@
+{
+  "name": "metodologia-trabajo",
+  "owner": {"name": "Manuel"},
+  "plugins": [
+    {
+      "name": "metodologia",
+      "source": "./",
+      "description": "Mi metodología de trabajo con Claude Code: delegar (contrato del encargo + juez)."
+    }
+  ]
+}

@@ -12,7 +12,7 @@ demuestra el trabajo**. Esta carpeta es la **fuente única** (repo privado
 |---|---|---|---|---|
 | [`tracking/`](tracking/LEEME.md) | El conocimiento y el trabajo pendiente del proyecto: docs, decisiones (T), acciones (F), ADRs, specs (P/S) y su CI | Plantilla de ficheros del repositorio | **Repositorio**: se copia la plantilla (tiene que estar ahí porque la CI corre ahí) | Que el repositorio lo lleve; su `CLAUDE.md` enruta. Se monta cuando lo pido; si un proyecto no lo tiene, Claude lo propone (regla en `~/.claude/CLAUDE.md`) |
 | [`spec-plan/`](spec-plan/SKILL.md) | Bajar una necesidad a plan (`P-n`) y specs (`S-n`) con criterios comprobables, y llevarlas hasta cerrarlas | Skill de Claude Code | **Usuario**: `~/.claude/skills/spec-plan` → enlace a esta carpeta | Invocarla. Solo cuando algo necesita definirse |
-| [`delegar/`](delegar/Readme.md) | Que una tarea bien definida (o una spec) la haga un agente solo hasta una PR en draft, revisada por un juez | Skill `/delegar` (el contrato del encargo) + subagente `juez` | **Usuario**: `~/.claude/skills/delegar` y `~/.claude/agents/juez.md` → enlaces a esta carpeta. Para la nube, copia en el `.claude/` del repo | Decir "delega esto" en una sesión |
+| [`delegar/`](delegar/Readme.md) | Que una tarea bien definida (o una spec) la haga un agente solo hasta una PR en draft, revisada por un juez | Plugin `metodologia`: skill `/metodologia:delegar` (el contrato del encargo) + subagente `juez` | **Usuario**: `~/.claude/skills/delegar` y `~/.claude/agents/juez.md` → enlaces a esta carpeta. Para la nube, copia en el `.claude/` del repo | Decir "delega esto" en una sesión |
 | [`proyecto-nuevo/`](proyecto-nuevo/SKILL.md) | Arrancar un proyecto: carpeta + repo privado en GitHub + tracking con CI en verde | Skill de Claude Code | **Usuario**: `~/.claude/skills/proyecto-nuevo` → enlace a esta carpeta | Decir "empezamos el proyecto X" |
 
 **Trabajo en paralelo** (antes, la pieza `tarea`): una sesión de la app de Claude Code en su
@@ -45,8 +45,9 @@ M="$HOME/Documents/src/Metodologia_Trabajo"
 mkdir -p ~/.claude/skills ~/.claude/agents
 ln -s "$M/spec-plan" ~/.claude/skills/spec-plan
 ln -s "$M/proyecto-nuevo" ~/.claude/skills/proyecto-nuevo
-ln -s "$M/delegar" ~/.claude/skills/delegar
-ln -s "$M/delegar/agents/juez.md" ~/.claude/agents/juez.md
+# delegar + juez: plugin "metodologia" (marketplace en este mismo repo)
+claude plugin marketplace add manuelsomozabilbao-msb/metodologia-trabajo
+claude plugin install metodologia@metodologia-trabajo
 # tracking: nada en la máquina; se copia a cada repo (tracking/LEEME.md)
 ```
 
@@ -67,6 +68,7 @@ Y en `~/.claude/CLAUDE.md`, la sección *Mi metodología de trabajo*.
 | 25 nov 2026 | Cuarta pieza **delegar**: skill `/delegar` (criterios → código → tests → juez → MR/PR draft, bloqueo con preguntas, prohibiciones) y subagente `juez` de solo lectura (máx. 3 rondas). Regla "delega esto" en `~/.claude/CLAUDE.md` (redacta el encargo, lo enseña y espera OK). `tarea delegar` admite `@archivo` para encargos de varias líneas. Probado con Claude simulado |
 | 25 nov 2026 | Skill **proyecto-nuevo**: al empezar un proyecto crea carpeta (ubicación preguntada), repo privado en GitHub, lo deja listo para `tarea` (`origin/HEAD`, `tarea.base main`, borrar rama al mergear) y monta tracking con su workflow de GitHub Actions en verde |
 | 25 nov 2026 | `GUIA.md`: guía rápida de uso (qué digo / qué ejecuto, recorrido de un proyecto, estado de cada pieza, qué hay instalado) |
+| 9 dic 2026 | **Plugin `metodologia`** (tema 10, A2): el repo es también un marketplace (`.claude-plugin/`) y `delegar` + `juez` se instalan como plugin (`/metodologia:delegar`, `metodologia:juez`) en vez de con enlaces. Así llegan a la nube y a otras máquinas. `spec-plan` y `proyecto-nuevo` siguen con enlaces hasta probarlo |
 | 9 dic 2026 | **Criterios comprobables por el agente** en `delegar`: lo que solo puede comprobar una persona va en una lista aparte de verificación humana tras la PR, que el juez no juzga y la PR copia. Sale de la prueba del juez sobre S-3 de `agente-empleo-claude` (O2) |
 | 9 dic 2026 | **delegar reescrita** como contrato + juez sobre Claude Code como harness: se lanza con una sesión de la app (o en la nube), el CI lo vigila Auto-fix y los bugs `/code-review`. Del artículo de verificación del equipo de Claude Code (tema 9): los criterios los fija y aprueba mi sesión y el agente no puede cambiarlos; verificación con ejecución real (skill `verify` del repo) y lo barato primero; regla de tests inestables; la PR declara cómo se verificó; el juez solo mira criterios y alcance y lee spec y `REVIEW.md` de la base. Versión anterior en el tag `antes-de-retirar-tarea` |
 | 9 dic 2026 | Carpeta versionada en el repo privado `metodologia-trabajo` (tag `antes-de-retirar-tarea` con el estado previo). **Retirada la pieza `tarea`**: Claude Code ya da sesiones en paralelo con su worktree (app o `claude --worktree`) y `.worktreeinclude`, y en el trabajo se usa Copilot, así que su única aportación propia (MR en draft en GitLab) ya no se usa. Fuera también `TASK.md`, la regla de `~/.claude/CLAUDE.md`, la línea de `~/.zshrc`, el modo GitLab de `delegar` y la preparación para `tarea` en `proyecto-nuevo`. Borrada `.archivo/` (está en el historial) |

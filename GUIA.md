@@ -19,7 +19,7 @@ naturalidad desde la app de Claude Code. El detalle técnico de cada pieza está
 | **Trabajar en paralelo**, cada cosa en su rama | Sesión nueva en la app con worktree · terminal: `claude --worktree <nombre>` | Claude Code | — |
 | Trabajar una spec concreta | En esa sesión: "trabaja la S-n" | spec-plan + Claude Code | 🧪 |
 | **Que un agente haga una tarea solo** hasta dejarme una PR | "Delega esto" / "delega la S-n" (lanza una sesión de la app con su worktree) | `delegar` + `juez` | 📝 |
-| Delegar con el portátil cerrado | "Delega esto en la nube" · o claude.ai/code / app móvil: `/delegar <encargo>` | `delegar` + nube | 🧪 (conexión) · 📝 (ciclo) |
+| Delegar con el portátil cerrado | "Delega esto en la nube" · o claude.ai/code / app móvil: `/metodologia:delegar <encargo>` | `delegar` + nube | 🧪 (conexión) · 📝 (ciclo) |
 | Que alguien revise una rama contra sus criterios | "Juzga esta rama contra sus criterios" | `juez` | 📝 |
 | Buscar bugs en un diff | `/code-review` | Claude Code | — |
 | Vigilar el CI y los comentarios de una PR | Auto-fix en la app · `/steward` | Claude Code | — |
@@ -86,7 +86,7 @@ terminal: `claude --worktree <nombre>`. Lo ignorado por git que haga falta en ca
 Para un cambio puntual en la sesión en curso basta una rama normal, sin worktree.
 `tarea` se retiró el 9 dic: su código está en el tag `antes-de-retirar-tarea`.
 
-### `delegar` + `juez` (skill + subagente) 📝
+### `delegar` + `juez` (plugin `metodologia`: skill + subagente) 📝
 **Reescrita el 9 dic; juez probado a mano (O2), sin delegaciones reales aún.** Claude Code hace de harness (sesiones con worktree, nube,
 Auto-fix, `/code-review`) y `delegar` es **el contrato** del encargo + el juez. Cuando digo
 "delega esto", la sesión redacta el encargo con 3–7 criterios, **me lo enseña y espera mi OK**,
@@ -101,8 +101,8 @@ juez de criterios y alcance (máx. 3 rondas) → PR draft con su verificación �
 |---|---|
 | Fuente de todo | `~/Documents/src/Metodologia_Trabajo/` (esta carpeta), repo privado `metodologia-trabajo` en GitHub |
 | Reglas para Claude | `~/.claude/CLAUDE.md` (sección *Mi metodología de trabajo*) |
-| Skills | `~/.claude/skills/` → `spec-plan`, `proyecto-nuevo`, `delegar` (enlaces a esta carpeta) |
-| Subagente juez | `~/.claude/agents/juez.md` (enlace) |
+| Skills | `~/.claude/skills/` → `spec-plan`, `proyecto-nuevo` (enlaces a esta carpeta) |
+| Plugin `metodologia` | `delegar` + `juez` desde el marketplace `metodologia-trabajo` (este repo): `/metodologia:delegar`, `metodologia:juez`. Actualizar: `claude plugin marketplace update metodologia-trabajo` y `claude plugin update metodologia@metodologia-trabajo` |
 | GitHub | `gh` autenticado (cuenta `manuelsomozabilbao-msb`), git por HTTPS, identidad noreply |
 | Nube | App de Claude en GitHub con acceso a repos elegidos (github.com/settings/installations) |
 | Repo de pruebas | `tarea-sandbox` (privado) |

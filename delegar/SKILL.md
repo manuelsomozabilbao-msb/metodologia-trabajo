@@ -74,7 +74,7 @@ arréglalo o bórralo explicando por qué.
 
 ## 5. Juez
 
-Lanza el subagente **`juez`** (contexto limpio, solo lectura) con: la rama base, los criterios
+Lanza el subagente **`juez`** (con el plugin se llama `metodologia:juez`) (contexto limpio, solo lectura) con: la rama base, los criterios
 y el *fuera de alcance* **copiados literalmente** del encargo, y la ruta de la spec si la hay.
 No le resumas tu trabajo: que lo lea del diff.
 
