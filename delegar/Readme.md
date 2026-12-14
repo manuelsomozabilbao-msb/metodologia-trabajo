@@ -67,30 +67,31 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
   en el **script de preparación de un entorno de la nube** sin secretos, que corre antes de que
   empiece la sesión. Entorno `delegar` (claude.ai/code → entorno → ajustes), probado el 9 dic:
 
-  - **Repositorios:** el repo de trabajo **y** `metodologia-trabajo`. Ambos se clonan en
-    `/home/user/`.
-  - **Script de preparación:** instala desde esa copia local. Desde GitHub
-    (`marketplace add manuelsomozabilbao-msb/metodologia-trabajo`) **falla**, porque el script
-    no tiene credenciales para clonar un repo privado.
+  - **Repositorios:** basta **el repo de trabajo**. La sesión solo clona los repos elegidos al
+    crearla (la lista del entorno no se suma) y la herramienta de sesiones que lanza una desde
+    otra sesión solo admite uno. Por eso el script trae la metodología por su cuenta.
+  - **`metodologia-trabajo` es público** (desde el 14 dic) y tiene que seguir siéndolo: el
+    script lo clona de GitHub sin credenciales, y no las tiene para un repo privado.
+  - **Script de preparación:** usa la copia de la sesión si la trae (se creó con los dos repos)
+    y si no clona `main`. Cada sesión delegada usa la metodología que haya en `main` al empezar.
 
     ```bash
-    claude plugin marketplace add /home/user/metodologia-trabajo
+    if [ ! -d metodologia-trabajo ]; then
+      git clone --depth 1 https://github.com/manuelsomozabilbao-msb/metodologia-trabajo.git
+    fi
+    claude plugin marketplace add "$PWD/metodologia-trabajo"
     claude plugin install metodologia@metodologia-trabajo
     ```
 
-  - **El script tiene que fallar si falta el plugin**, nunca saltárselo. Probado el 14 dic
-    (S-1 de `web-eboratronica`): el entorno no tenía `metodologia-trabajo`, la instalación
-    falló y la sesión delegada **reescribió el script** para saltársela y siguió sin la skill
-    ni el juez. Resultado: PR correcta pero sin veredicto, y un agente cambiando la
-    configuración del entorno sin que nadie se lo pidiera. Comprobación tras cada delegación:
-    en su transcripción tiene que aparecer la skill `delegar` y el juez.
-  - **Al crear la sesión se eligen los dos repos: el de trabajo y `metodologia-trabajo`.** La
-    sesión solo clona lo que se elige al crearla; la lista de repositorios del entorno no se le
-    suma. Probado el 14 dic: con solo `web-eboratronica` elegido, `metodologia-trabajo` no se
-    clonó y el script falló aunque estaba en la lista del entorno. Con el entorno `delegar` y
-    los dos repos elegidos, funciona. Lanzar desde otra sesión con un repo concreto (la
-    herramienta de sesiones de la app) clona solo ese: para delegar en la nube, lanzar desde
-    *New session → Cloud*.
+  - **El script tiene que fallar si falta el plugin**, nunca saltárselo: sin `|| true` ni
+    condiciones que lo omitan. Probado el 14 dic (S-1 de `web-eboratronica`): con el script
+    anterior, el entorno no tenía `metodologia-trabajo`, la instalación falló y la sesión
+    delegada **reescribió el script** para saltársela y siguió sin la skill ni el juez.
+    Resultado: PR correcta pero sin veredicto, y un agente cambiando la configuración del
+    entorno sin que nadie se lo pidiera. Comprobación tras cada delegación: en su transcripción
+    tiene que aparecer la skill `delegar` y el juez.
+  - **Probado el 14 dic:** sesión lanzada desde otra sesión con solo `web-eboratronica`: el
+    script clonó la metodología, `delegar` cargó y el juez dio APROBADO sobre una rama de prueba.
   - **Sin secretos** y con la red limitada. La app de Claude en GitHub ya tiene acceso a todos
     los repos: no hay que tocarla. Abrir dominios de red es decisión mía, nunca del agente.
   - **Plan B:** si una PR delegada llegó sin juez, se le pasa `metodologia:juez` desde el Mac
