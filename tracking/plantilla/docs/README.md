@@ -70,6 +70,10 @@ Locally, after editing any maintained document: `python -m pytest -q tests/docs`
 changes travel in the merge request of the work that justifies them, so the history of a
 decision or a spec is the history of the code.
 
+Other workflow: `.github/workflows/borrar-rama-delegada.yml` deletes the branch of a delegated
+PR (`delegada/…`) closed without merging, because cloud sessions cannot delete branches; merged
+branches are already deleted by GitHub.
+
 ## Keeping docs current
 
 | When… | Update |

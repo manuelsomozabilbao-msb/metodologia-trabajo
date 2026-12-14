@@ -43,7 +43,8 @@ git init -b main
 
 ```bash
 rsync -a --ignore-existing "$HOME/Documents/src/Metodologia_Trabajo/tracking/plantilla/" .
-mkdir -p .github/workflows && mv ci/docs-check.github-workflow.yml .github/workflows/docs-check.yml && rm -rf ci
+mkdir -p .github/workflows && mv ci/docs-check.github-workflow.yml .github/workflows/docs-check.yml \
+  && mv ci/borrar-rama-delegada.github-workflow.yml .github/workflows/borrar-rama-delegada.yml && rm -rf ci
 ```
 
 - `tests/docs/test_doc_links.py`: ajusta en `_REPO_PATH` las carpetas de primer nivel al stack
