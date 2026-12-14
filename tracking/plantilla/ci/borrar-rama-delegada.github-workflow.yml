@@ -1,8 +1,10 @@
 # Borra la rama de una PR delegada (delegada/…) cerrada sin fusionar. Las sesiones en la nube
 # no pueden borrar ramas; las fusionadas ya las borra GitHub (borrar rama al mergear).
+# pull_request_target: el workflow se lee de la rama base, así vale también para PRs cuya rama
+# es anterior a este archivo. No ejecuta código de la PR y excluye forks.
 name: borrar-rama-delegada
 on:
-  pull_request:
+  pull_request_target:
     types: [closed]
 permissions:
   contents: write
@@ -11,6 +13,8 @@ jobs:
     if: ${{ !github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'delegada/') && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
-      - run: gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.event.pull_request.head.ref }}"
+      - run: gh api -X DELETE "repos/$REPO/git/refs/heads/$RAMA"
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RAMA: ${{ github.event.pull_request.head.ref }}
