@@ -55,8 +55,8 @@ Y en `~/.claude/CLAUDE.md`, la sección *Mi metodología de trabajo*.
 
 **GitHub:** Homebrew → `brew install gh` → `gh auth login -h github.com -p https -w -s workflow`
 → `gh auth setup-git`. Para sesiones en la nube, la app de Claude con acceso a todos los repos
-(github.com/settings/installations); al crear la sesión, entorno `delegar` y los repos de trabajo
-y `metodologia-trabajo`.
+(github.com/settings/installations); al crear la sesión, entorno `delegar` y el repo de trabajo
+(el script del entorno clona `metodologia-trabajo`, que es público).
 
 ## Registro de cambios
 
@@ -76,3 +76,4 @@ y `metodologia-trabajo`.
 | 9 dic 2026 | Carpeta versionada en el repo privado `metodologia-trabajo` (tag `antes-de-retirar-tarea` con el estado previo). **Retirada la pieza `tarea`**: Claude Code ya da sesiones en paralelo con su worktree (app o `claude --worktree`) y `.worktreeinclude`, y en el trabajo se usa Copilot, así que su única aportación propia (MR en draft en GitLab) ya no se usa. Fuera también `TASK.md`, la regla de `~/.claude/CLAUDE.md`, la línea de `~/.zshrc`, el modo GitLab de `delegar` y la preparación para `tarea` en `proyecto-nuevo`. Borrada `.archivo/` (está en el historial) |
 | 14 dic 2026 | **Nube, aprendido en la primera delegación real** (S-1 de `web-eboratronica`): la app de Claude en GitHub tiene acceso a todos los repos, así que por repo solo hay que añadirlo al entorno `delegar` junto a `metodologia-trabajo`. El script de preparación debe fallar si falta el plugin: la sesión delegada lo reescribió para saltárselo y trabajó sin skill ni juez. Plan B: juez desde el Mac antes del merge. Actualizados `GUIA.md`, `delegar/Readme.md` y `proyecto-nuevo` |
 | 14 dic 2026 | **Corrección: dos repos al crear la sesión.** La sesión en la nube solo clona los repos elegidos al crearla; la lista del entorno no se suma. Para delegar: entorno `delegar` + repo de trabajo + `metodologia-trabajo`, desde *New session → Cloud* (probado, funciona). No hay que añadir cada repo al entorno. `delegar` prohíbe modificar el entorno: dos sesiones reescribieron el script y una abrió dominios de red |
+| 14 dic 2026 | **Manda sobre las dos filas anteriores: basta el repo de trabajo.** `metodologia-trabajo` pasa a **público** y el script del entorno `delegar` lo clona si la sesión no lo trae, instala el plugin y falla si no puede. Así se delega con solo el repo de trabajo, también desde otra sesión en la nube (herramienta de sesiones, que solo admite un repo). Probado: sesión con solo `web-eboratronica`, `delegar` carga y el juez da APROBADO. `delegar` abre la PR en draft con `gh api` (REST): `gh pr create` usa GraphQL, bloqueado en la nube |

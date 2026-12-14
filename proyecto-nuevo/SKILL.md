@@ -91,8 +91,8 @@ Resumen breve al usuario:
 - Cómo empezar: una sesión de Claude Code en esa carpeta (con worktree si va a haber trabajo en
   paralelo), o seguir en la sesión actual con una rama.
 - **Recordatorio**, solo si quiere delegar en la nube: no hay que configurar nada por repo. Al
-  crear la sesión en la nube se elige el entorno `delegar` y los dos repos, este y
-  `metodologia-trabajo`. La app de Claude en GitHub ya tiene acceso a todos sus repos.
+  crear la sesión en la nube se elige el entorno `delegar` y este repo; el entorno trae
+  `metodologia-trabajo` por su cuenta. La app de Claude en GitHub ya tiene acceso a todos sus repos.
 
 ## Variante: partir de un repo existente (plantilla o framework ajeno)
 
