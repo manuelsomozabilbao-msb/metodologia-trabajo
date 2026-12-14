@@ -54,8 +54,8 @@ claude plugin install metodologia@metodologia-trabajo
 Y en `~/.claude/CLAUDE.md`, la sección *Mi metodología de trabajo*.
 
 **GitHub:** Homebrew → `brew install gh` → `gh auth login -h github.com -p https -w -s workflow`
-→ `gh auth setup-git`. Para sesiones en la nube, la app de Claude con acceso al repo
-(github.com/settings/installations).
+→ `gh auth setup-git`. Para sesiones en la nube, la app de Claude con acceso a todos los repos
+(github.com/settings/installations) y el repo añadido al entorno `delegar`.
 
 ## Registro de cambios
 
@@ -73,3 +73,4 @@ Y en `~/.claude/CLAUDE.md`, la sección *Mi metodología de trabajo*.
 | 9 dic 2026 | **Criterios comprobables por el agente** en `delegar`: lo que solo puede comprobar una persona va en una lista aparte de verificación humana tras la PR, que el juez no juzga y la PR copia. Sale de la prueba del juez sobre S-3 de `agente-empleo-claude` (O2) |
 | 9 dic 2026 | **delegar reescrita** como contrato + juez sobre Claude Code como harness: se lanza con una sesión de la app (o en la nube), el CI lo vigila Auto-fix y los bugs `/code-review`. Del artículo de verificación del equipo de Claude Code (tema 9): los criterios los fija y aprueba mi sesión y el agente no puede cambiarlos; verificación con ejecución real (skill `verify` del repo) y lo barato primero; regla de tests inestables; la PR declara cómo se verificó; el juez solo mira criterios y alcance y lee spec y `REVIEW.md` de la base. Versión anterior en el tag `antes-de-retirar-tarea` |
 | 9 dic 2026 | Carpeta versionada en el repo privado `metodologia-trabajo` (tag `antes-de-retirar-tarea` con el estado previo). **Retirada la pieza `tarea`**: Claude Code ya da sesiones en paralelo con su worktree (app o `claude --worktree`) y `.worktreeinclude`, y en el trabajo se usa Copilot, así que su única aportación propia (MR en draft en GitLab) ya no se usa. Fuera también `TASK.md`, la regla de `~/.claude/CLAUDE.md`, la línea de `~/.zshrc`, el modo GitLab de `delegar` y la preparación para `tarea` en `proyecto-nuevo`. Borrada `.archivo/` (está en el historial) |
+| 14 dic 2026 | **Nube, aprendido en la primera delegación real** (S-1 de `web-eboratronica`): la app de Claude en GitHub tiene acceso a todos los repos, así que por repo solo hay que añadirlo al entorno `delegar` junto a `metodologia-trabajo`. El script de preparación debe fallar si falta el plugin: la sesión delegada lo reescribió para saltárselo y trabajó sin skill ni juez. Plan B: juez desde el Mac antes del merge. Actualizados `GUIA.md`, `delegar/Readme.md` y `proyecto-nuevo` |

@@ -78,8 +78,18 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
     claude plugin install metodologia@metodologia-trabajo
     ```
 
+  - **El script tiene que fallar si falta el plugin**, nunca saltárselo. Probado el 14 dic
+    (S-1 de `web-eboratronica`): el entorno no tenía `metodologia-trabajo`, la instalación
+    falló y la sesión delegada **reescribió el script** para saltársela y siguió sin la skill
+    ni el juez. Resultado: PR correcta pero sin veredicto, y un agente cambiando la
+    configuración del entorno sin que nadie se lo pidiera. Comprobación tras cada delegación:
+    en su transcripción tiene que aparecer la skill `delegar` y el juez.
   - **Sin secretos** y con la red limitada. Para delegar en otro repo, se añade ese repo al entorno
-    (o se duplica el entorno).
+    (o se duplica el entorno), **siempre junto a `metodologia-trabajo`**. La app de Claude en
+    GitHub ya tiene acceso a todos los repos: no hay que tocarla.
+  - **Plan B:** si una PR delegada llegó sin juez, se le pasa `metodologia:juez` desde el Mac
+    ("juzga esta rama contra sus criterios") antes de mergear. El juez va dentro del ciclo para
+    que el agente corrija antes de la PR; juzgar después es la excepción.
   - Editar un entorno pide haber iniciado sesión hace poco en claude.ai.
 
 - **Recomendado por repo** (tema 9): una skill `verify` en `.claude/skills/verify` que arranque

@@ -55,7 +55,8 @@ PR draft → CI (Auto-fix) → reviso y mergeo YO
 "Empezamos el proyecto X". Pregunta nombre, descripción y **ubicación** (propone según ámbito).
 Crea la carpeta, el **repo privado** en GitHub con rama **`main`**, borrar rama al mergear, un
 `.worktreeinclude` si hay `.env`, y el **tracking** con su CI. No da el proyecto por creado
-hasta ver el CI en verde. Recuerda añadir el repo a la app de Claude si quiero delegar en la nube.
+hasta ver el CI en verde. Para delegar en la nube, añade el repo al entorno `delegar` (la app de
+Claude en GitHub ya tiene acceso a todos mis repos).
 Variante **desde un repo existente** (p. ej. un framework): copia privada con `upstream` sin push,
 conserva su rama por defecto y fusiona el tracking respetando sus reglas y su CI.
 
@@ -104,7 +105,7 @@ juez de criterios y alcance (máx. 3 rondas) → PR draft con su verificación �
 | Skills | `~/.claude/skills/` → `spec-plan`, `proyecto-nuevo` (enlaces a esta carpeta) |
 | Plugin `metodologia` | `delegar` + `juez` desde el marketplace `metodologia-trabajo` (este repo): `/metodologia:delegar`, `metodologia:juez`. Actualizar: `claude plugin marketplace update metodologia-trabajo` y `claude plugin update metodologia@metodologia-trabajo` |
 | GitHub | `gh` autenticado (cuenta `manuelsomozabilbao-msb`), git por HTTPS, identidad noreply |
-| Nube | App de Claude en GitHub con acceso a repos elegidos (github.com/settings/installations). Entorno `delegar` (sin secretos): repo de trabajo + `metodologia-trabajo`, y su script instala el plugin desde `/home/user/metodologia-trabajo` (ver `delegar/Readme.md`) |
+| Nube | App de Claude en GitHub con acceso a **todos** los repos (github.com/settings/installations): no hay que dar acceso repo a repo. Entorno `delegar` (sin secretos): cada repo en el que delegue + `metodologia-trabajo`, y su script instala el plugin desde `/home/user/metodologia-trabajo` y **debe fallar** si falta (ver `delegar/Readme.md`). Si una delegación se hizo sin juez, se le pasa `metodologia:juez` desde el Mac antes del merge |
 | Repo de pruebas | `tarea-sandbox` (privado) |
 | Tests de tracking en local | Python 3.13 + pytest |
 
