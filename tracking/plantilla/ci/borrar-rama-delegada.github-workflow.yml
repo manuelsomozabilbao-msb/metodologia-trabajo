@@ -1,0 +1,16 @@
+# Borra la rama de una PR delegada (delegada/…) cerrada sin fusionar. Las sesiones en la nube
+# no pueden borrar ramas; las fusionadas ya las borra GitHub (borrar rama al mergear).
+name: borrar-rama-delegada
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: write
+jobs:
+  borrar:
+    if: ${{ !github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'delegada/') && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.event.pull_request.head.ref }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
