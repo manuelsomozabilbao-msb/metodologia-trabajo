@@ -88,7 +88,9 @@ El juez comprueba **criterios y alcance**; los bugs ya los ha buscado `/code-rev
 
 ## 6. Entregar
 
-- `git push -u origin HEAD` y `gh pr create --draft --base <base>`.
+- `git push -u origin HEAD` y abre la PR en draft con la API REST (funciona en local y en la
+  nube, donde `gh pr` y GraphQL están bloqueados):
+  `gh api repos/{owner}/{repo}/pulls -f title=<título> -f head=<rama> -f base=<base> -f body=<descripción> -F draft=true`.
 - **Descripción de la PR** (en español, breve):
   1. Qué se ha hecho, en 2–4 líneas.
   2. Criterios (copiados del encargo): ✅/❌ con su evidencia.
