@@ -126,3 +126,5 @@ están rotos de forma que no puedes verificar):
 - Saltar, silenciar o relanzar hasta verde un test que falla.
 - Añadir dependencias que el encargo no justifique; si hacen falta, justifícalas.
 - Escribir secretos en el código, en commits o en la descripción.
+- Modificar el entorno de la nube (script de preparación, red, repositorios, variables). Si el
+  arranque falló o falta algo del entorno, **bloquea** (§8) y dilo: lo arregla el usuario.

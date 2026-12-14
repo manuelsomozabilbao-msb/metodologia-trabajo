@@ -19,7 +19,7 @@ naturalidad desde la app de Claude Code. El detalle técnico de cada pieza está
 | **Trabajar en paralelo**, cada cosa en su rama | Sesión nueva en la app con worktree · terminal: `claude --worktree <nombre>` | Claude Code | — |
 | Trabajar una spec concreta | En esa sesión: "trabaja la S-n" | spec-plan + Claude Code | 🧪 |
 | **Que un agente haga una tarea solo** hasta dejarme una PR | "Delega esto" / "delega la S-n" (lanza una sesión de la app con su worktree) | `delegar` + `juez` | 📝 |
-| Delegar con el portátil cerrado | "Delega esto en la nube" · o claude.ai/code / app móvil: `/metodologia:delegar <encargo>` | `delegar` + nube | 🧪 (conexión) · 📝 (ciclo) |
+| Delegar con el portátil cerrado | claude.ai/code / app móvil: *New session → Cloud*, entorno `delegar`, repos de trabajo + `metodologia-trabajo`, mensaje `/metodologia:delegar <encargo>` | `delegar` + nube | ✅ (conexión, 14 dic) · 📝 (ciclo) |
 | Que alguien revise una rama contra sus criterios | "Juzga esta rama contra sus criterios" | `juez` | 📝 |
 | Buscar bugs en un diff | `/code-review` | Claude Code | — |
 | Vigilar el CI y los comentarios de una PR | Auto-fix en la app · `/steward` | Claude Code | — |
@@ -55,8 +55,8 @@ PR draft → CI (Auto-fix) → reviso y mergeo YO
 "Empezamos el proyecto X". Pregunta nombre, descripción y **ubicación** (propone según ámbito).
 Crea la carpeta, el **repo privado** en GitHub con rama **`main`**, borrar rama al mergear, un
 `.worktreeinclude` si hay `.env`, y el **tracking** con su CI. No da el proyecto por creado
-hasta ver el CI en verde. Para delegar en la nube, añade el repo al entorno `delegar` (la app de
-Claude en GitHub ya tiene acceso a todos mis repos).
+hasta ver el CI en verde. Para delegar en la nube no hay que configurar nada por repo: al crear
+la sesión se elige el entorno `delegar` y los dos repos (ver *Nube* abajo).
 Variante **desde un repo existente** (p. ej. un framework): copia privada con `upstream` sin push,
 conserva su rama por defecto y fusiona el tracking respetando sus reglas y su CI.
 
@@ -105,7 +105,7 @@ juez de criterios y alcance (máx. 3 rondas) → PR draft con su verificación �
 | Skills | `~/.claude/skills/` → `spec-plan`, `proyecto-nuevo` (enlaces a esta carpeta) |
 | Plugin `metodologia` | `delegar` + `juez` desde el marketplace `metodologia-trabajo` (este repo): `/metodologia:delegar`, `metodologia:juez`. Actualizar: `claude plugin marketplace update metodologia-trabajo` y `claude plugin update metodologia@metodologia-trabajo` |
 | GitHub | `gh` autenticado (cuenta `manuelsomozabilbao-msb`), git por HTTPS, identidad noreply |
-| Nube | App de Claude en GitHub con acceso a **todos** los repos (github.com/settings/installations): no hay que dar acceso repo a repo. Entorno `delegar` (sin secretos): cada repo en el que delegue + `metodologia-trabajo`, y su script instala el plugin desde `/home/user/metodologia-trabajo` y **debe fallar** si falta (ver `delegar/Readme.md`). Si una delegación se hizo sin juez, se le pasa `metodologia:juez` desde el Mac antes del merge |
+| Nube | App de Claude en GitHub con acceso a **todos** los repos (github.com/settings/installations): no hay que dar acceso repo a repo. Para delegar: *New session → Cloud*, entorno `delegar` (sin secretos) y **dos repos elegidos al crear la sesión**: el de trabajo + `metodologia-trabajo` (la sesión solo clona lo elegido). Su script instala el plugin desde `/home/user/metodologia-trabajo` y **debe fallar** si falta (ver `delegar/Readme.md`). Si una delegación se hizo sin juez, se le pasa `metodologia:juez` desde el Mac antes del merge |
 | Repo de pruebas | `tarea-sandbox` (privado) |
 | Tests de tracking en local | Python 3.13 + pytest |
 

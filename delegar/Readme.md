@@ -84,9 +84,15 @@ Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
     ni el juez. Resultado: PR correcta pero sin veredicto, y un agente cambiando la
     configuración del entorno sin que nadie se lo pidiera. Comprobación tras cada delegación:
     en su transcripción tiene que aparecer la skill `delegar` y el juez.
-  - **Sin secretos** y con la red limitada. Para delegar en otro repo, se añade ese repo al entorno
-    (o se duplica el entorno), **siempre junto a `metodologia-trabajo`**. La app de Claude en
-    GitHub ya tiene acceso a todos los repos: no hay que tocarla.
+  - **Al crear la sesión se eligen los dos repos: el de trabajo y `metodologia-trabajo`.** La
+    sesión solo clona lo que se elige al crearla; la lista de repositorios del entorno no se le
+    suma. Probado el 14 dic: con solo `web-eboratronica` elegido, `metodologia-trabajo` no se
+    clonó y el script falló aunque estaba en la lista del entorno. Con el entorno `delegar` y
+    los dos repos elegidos, funciona. Lanzar desde otra sesión con un repo concreto (la
+    herramienta de sesiones de la app) clona solo ese: para delegar en la nube, lanzar desde
+    *New session → Cloud*.
+  - **Sin secretos** y con la red limitada. La app de Claude en GitHub ya tiene acceso a todos
+    los repos: no hay que tocarla. Abrir dominios de red es decisión mía, nunca del agente.
   - **Plan B:** si una PR delegada llegó sin juez, se le pasa `metodologia:juez` desde el Mac
     ("juzga esta rama contra sus criterios") antes de mergear. El juez va dentro del ciclo para
     que el agente corrija antes de la PR; juzgar después es la excepción.
