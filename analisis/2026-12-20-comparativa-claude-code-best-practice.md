@@ -150,10 +150,11 @@ riesgo; todas aplican su ciclo entero o lo dejan a criterio. Los consejos más c
 "prototype > PRD" y ajustar el *effort*. Es lo más original de la rama y merece volver a casa.
 
 **Cómo encaja con Claude Code** (lo que la referencia documenta y la rama aún no usa): el nivel
-puede fijar también **modelo y esfuerzo**. `create_session` acepta `model` y `effort`, y los
-subagentes y skills los tienen en el frontmatter. Propuesta: L0 con `effort: low` (o el
-subagente `Explore`), L1–L2 por defecto y L3 con `effort: high` y juez con `model: opus`. En la
-nube, el L0 tampoco necesita rama: basta con sesión y respuesta.
+podría fijar también **modelo y esfuerzo** (`create_session` acepta `model` y `effort`).
+**Corregido tras la sección 9:** no conviene. Boris Cherny usa el modelo más capaz y esfuerzo
+alto para todo, porque hay que dirigirlo menos y acaba antes. El nivel debe variar el
+**proceso** (rama, MR, juez), no la inteligencia. En la nube, el L0 tampoco necesita rama: basta
+con sesión y respuesta.
 
 ### 6.2 "No repetir CI"
 
@@ -227,3 +228,66 @@ desatendida.
 | **Adaptar la verificación al riesgo** (L0–L3) | Resuelto en la rama del trabajo; falta traerlo a casa. La referencia no lo tiene |
 
 Siguiente paso: ver la sección 7 (prioridades revisadas con la rama `trabajo/copilot-2026-12-17`).
+
+## 9. La rama del trabajo frente a lo que recomienda Boris Cherny
+
+Fuentes: sus hilos del 3 ene, 1 feb, 12 feb, 10 mar, 25 mar, 30 mar y 16 abr de 2026, y sus
+entrevistas (YC, Pragmatic Engineer, Lenny), recogidas en `tips/` y `videos/` de la referencia.
+
+### 9.1 Dónde la rama está más cerca de Boris que la versión de casa
+
+| Boris | La rama |
+|---|---|
+| Setup "sorprendentemente vanilla"; "haz lo mínimo para encarrilar al modelo"; "no encajones al modelo" | Quita pasos: nada de tests base ni suite en local, y juez solo donde hay riesgo. Casa aplica el ciclo completo a todo |
+| "Go fix the failing CI tests", confiar en CI y en Code Review en cada PR | "No repetir CI": el pipeline es la verificación de la suite |
+| Un worktree aparte solo para análisis (leer logs, BigQuery) | L0 sin worktree ni rama: consulta y respuesta |
+| Plan mode: ir y venir hasta que te guste el plan, y después dejarle que lo haga de una vez | `encargo`: redactar, enseñar y esperar el OK. Lo aprobado es el contrato |
+| Specs detalladas antes de pasar el trabajo | Encargo con objetivo, contexto, criterios y fuera de alcance |
+| Cada error de Claude va al `CLAUDE.md` para que no se repita | *Entorno de esta máquina*: lo que ya se descubrió no se vuelve a descubrir |
+
+### 9.2 Dónde se aleja
+
+1. **Recorta justo lo que Boris nunca recorta: que Claude pruebe su cambio de verdad.** Es su
+   consejo número uno, repetido en enero y en abril: "dale a Claude una forma de verificar su
+   trabajo, multiplica por 2–3 la calidad". Su `/go` hace siempre la prueba de punta a punta,
+   luego `/simplify` y luego la PR. La rama dice bien el principio ("en local solo lo que CI no
+   ve: la ejecución real"), pero su tabla lo contradice: en **L2 (`src/`) la ejecución real es
+   "si el encargo lo pide"**. Lo que CI no ve es justo lo que no se debería quitar.
+2. **Menos revisión en un contexto separado.** Para Boris, más tokens y contextos no
+   correlacionados encuentran más bugs: un agente los mete y otro los ve. Pasa Code Review a
+   todas las PRs. La rama deja L2 sin juez ni `code-review` y el L3 con un juez de una ronda que
+   no ejecuta tests. En GitLab no hay Code Review gestionado, así que en L2 nadie mira el cambio
+   con ojos frescos antes que tú.
+3. **Sin hooks ni permisos.** Boris usa hooks para lo determinista (formatear, registrar,
+   enrutar permisos) y permisos guardados en `settings.json`. La rama, como casa, lo confía todo
+   a la prosa (punto A1).
+4. **Mucha regla prescriptiva.** Boris avisa de que lo que funciona con un modelo deja de hacer
+   falta con el siguiente ("en un mes no hará falta plan mode"; "si el `CLAUDE.md` crece,
+   bórralo y empieza de cero"). Las tablas por nivel envejecen mejor porque hablan de **riesgo
+   para ti**, no de cómo programar. Pero los pasos "ejecuta solo el fichero nuevo" o "no
+   investigues los tests que fallan" son micro-instrucciones que habrá que podar.
+5. **El mismo dato en dos sitios.** `uv`, `gcloud` y los tests que fallan por el entorno están
+   a la vez en el `CLAUDE.md` personal y en `delegar` §3. Rompe tu propia regla de "un dato, un
+   sitio" y la de Boris de un único `CLAUDE.md`. Debería estar solo en el `CLAUDE.md` (o en
+   *Gotchas*) y que `delegar` lo enlace.
+6. **Sin vigilar la PR después.** Boris tiene bucles (`/loop 5m /babysit`) que atienden los
+   comentarios y los fallos de CI. La rama consulta el pipeline una vez. En GitLab tiene
+   sentido, pero en casa hay `/steward` y suscripción a la PR.
+
+### 9.3 Ajuste propuesto antes de traer los niveles a casa
+
+Los niveles deciden **cuánta ceremonia** (worktree, rama, MR, juez, rondas), nunca **si Claude
+prueba lo que ha hecho** ni **con cuánta inteligencia**:
+
+| | L0 | L1 | L2 | L3 |
+|---|---|---|---|---|
+| Ejecución real del cambio | Es la tarea | Sí, si es ejecutable | **Sí, siempre que se pueda** (o "sin ejecución real" justificado en la PR) | Sí |
+| Segundo contexto | — | — | **`/code-review` medium** o Code Review gestionado en la PR | Juez (hasta 3 rondas en casa) + `/code-review` |
+| `/simplify` | — | — | Sí | Sí |
+| Suite, tipos, docs | CI | CI | CI | CI |
+| Modelo y esfuerzo | Los de siempre (altos) | ídem | ídem | ídem |
+
+**Resumen:** la rama tiene la forma que defiende Boris (menos ceremonia, confiar en CI, la
+aprobación del plan como contrato), pero ahorra en el sitio equivocado. Boris ahorra en
+proceso y nunca en verificación. La rama ahorra también en verificación en L2, que es donde
+está el código de producto.
