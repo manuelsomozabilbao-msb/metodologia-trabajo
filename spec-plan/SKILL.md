@@ -1,6 +1,6 @@
 ---
 name: spec-plan
-description: Baja una necesidad (prompt, tarea, idea) a un plan P-n y specs S-n con criterios de aceptación comprobables, y lleva su seguimiento en docs/tracking/SPECS.md hasta cerrarlas. Usar cuando el usuario pida "baja esto a plan/specs", "haz una spec", "planifica esto", "aprueba/verifica/cierra la spec S-n o el plan P-n", o antes de delegar una tarea a un agente. No usar para cambios pequeños o bien entendidos: esos van directos al código.
+description: 'Baja una necesidad (prompt, tarea, idea) a un plan P-n y specs S-n con criterios de aceptación comprobables, y lleva su seguimiento en docs/tracking/SPECS.md hasta cerrarlas. Usar cuando el usuario pida "baja esto a plan/specs", "haz una spec", "planifica esto", "aprueba/verifica/cierra la spec S-n o el plan P-n", o antes de delegar una tarea a un agente. No usar para cambios pequeños o bien entendidos: esos van directos al código.'
 ---
 
 # spec-plan
@@ -32,7 +32,9 @@ Plantillas: `templates/plan.md` y `templates/spec.md`, junto a este fichero.
    - plan: `docs/specs/P-n-<nombre>/plan.md`, y sus specs `S-n-<nombre>.md` en la misma carpeta;
    - spec sin plan: `docs/specs/S-n-<nombre>.md` (quita un `../` a sus enlaces).
 5. Cada criterio de aceptación dice **cómo se comprueba** (comando, test o "manual: qué mirar").
-   Si va a delegarse, todos deben ser comprobables por comando o test.
+   Si va a delegarse, todos deben ser comprobables por comando, test o **ejecución con la
+   receta de arranque** del proyecto (qué se lanza y qué resultado se espera): en mis
+   proyectos sin CI de tests suele ser lo más útil.
 6. Entradas en `## Open` de `SPECS.md` como `DRAFT`, con el formato de sus *Entry rules*, y sube
    los "next free ID".
 7. `python -m pytest -q tests/docs` y **para**: enseña el plan y las specs y pide revisión.

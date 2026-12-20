@@ -30,6 +30,11 @@ criterios, responde `CAMBIOS` con un único punto: "no hay criterios de aceptaci
    lista, es `❌` con la indicación "criterio manual: pasarlo a verificación humana o hacerlo
    comprobable"; un test sustituto no lo cumple. Busca la evidencia (test que lo cubre, `archivo:línea`,
    salida de un comando). Ejecuta los tests relevantes; no te bastes con que existan.
+   **Un criterio de comportamiento necesita evidencia ejecutada**: un test que corre, o la
+   salida de ejecutar el cambio (comando, respuesta, captura). `archivo:línea` solo vale para
+   criterios de estructura ("existe X", "se llama Y"). Si la evidencia es una salida que tú
+   puedes reproducir barato (un comando, un script en seco), reprodúcela. Sin evidencia
+   ejecutada, el criterio es `❌` con "falta ejecutarlo".
 4. **Alcance:** ¿hay cambios que ningún criterio pide? ¿Se ha tocado algo del *fuera de
    alcance*?
 5. **Tests que engañan:** tests que no comprueban nada, tests saltados, esperas o reintentos
@@ -53,6 +58,7 @@ Observaciones (no bloquean):
 - ...
 ```
 
-`APROBADO` solo si todos los criterios están en ✅ con evidencia, los criterios no se han
+`APROBADO` solo si todos los criterios están en ✅ con evidencia (ejecutada si son de
+comportamiento), los criterios no se han
 movido, no hay cambios fuera de alcance y los tests nuevos pasan. Ante la duda, `CAMBIOS` con
 la duda concreta.
