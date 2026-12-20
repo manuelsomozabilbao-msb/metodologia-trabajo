@@ -105,3 +105,24 @@ def test_plugin_apunta_a_ficheros_que_existen():
     assert plugin["name"] in nombres, "marketplace.json no publica el plugin de plugin.json"
     for p in mercado["plugins"]:
         assert (RAIZ / p["source"]).exists(), f"marketplace.json: {p['source']} no existe"
+
+
+def _skills_del_plugin() -> list[Path]:
+    return [RAIZ / s / "SKILL.md" for s in _plugin().get("skills", [])]
+
+
+@pytest.mark.parametrize("p", _skills_del_plugin(), ids=_rel)
+def test_skill_del_plugin_sin_rutas_de_la_maquina(p):
+    """El plugin también corre en la nube: nada de la carpeta del Mac."""
+    texto = p.read_text(encoding="utf-8")
+    assert "Metodologia_Trabajo" not in texto, (
+        f"{_rel(p)}: cita la carpeta del Mac; usa ${{CLAUDE_PLUGIN_ROOT}}/…"
+    )
+
+
+@pytest.mark.parametrize("p", _skills_del_plugin(), ids=_rel)
+def test_rutas_del_plugin_existen(p):
+    """Cada ${CLAUDE_PLUGIN_ROOT}/<ruta> que cita una skill existe en el plugin."""
+    texto = p.read_text(encoding="utf-8")
+    for ruta in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+)", texto):
+        assert (RAIZ / ruta.rstrip("/.")).exists(), f"{_rel(p)}: no existe {ruta}"

@@ -39,10 +39,13 @@ git init -b main
   `.worktreeinclude` con esos patrones (sintaxis de `.gitignore`): Claude Code los copia a cada
   worktree que crea. Solo ficheros pequeños, nunca `node_modules`.
 
-## 2. Tracking (siguiendo `~/Documents/src/Metodologia_Trabajo/tracking/LEEME.md`)
+## 2. Tracking (siguiendo `${CLAUDE_PLUGIN_ROOT}/tracking/LEEME.md`)
+
+`${CLAUDE_PLUGIN_ROOT}` es donde está instalado el plugin `metodologia` (en el Mac o en la nube); la plantilla
+viaja con él.
 
 ```bash
-rsync -a --ignore-existing "$HOME/Documents/src/Metodologia_Trabajo/tracking/plantilla/" .
+rsync -a --ignore-existing "${CLAUDE_PLUGIN_ROOT}/tracking/plantilla/" .
 mkdir -p .github/workflows && mv ci/docs-check.github-workflow.yml .github/workflows/docs-check.yml \
   && mv ci/borrar-rama-delegada.github-workflow.yml .github/workflows/borrar-rama-delegada.yml && rm -rf ci
 ```

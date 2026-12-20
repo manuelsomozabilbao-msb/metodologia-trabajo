@@ -10,13 +10,14 @@ Depende de la metodología de tracking del repositorio: el estado vive en
 `docs/tracking/SPECS.md` y el contenido en `docs/specs/`. Si el `docs/README.md` del proyecto
 dice algo distinto, manda el proyecto.
 
-Plantillas: `templates/plan.md` y `templates/spec.md`, junto a este fichero.
+Plantillas: `${CLAUDE_PLUGIN_ROOT}/spec-plan/templates/plan.md` y `${CLAUDE_PLUGIN_ROOT}/spec-plan/templates/spec.md`
+(`${CLAUDE_PLUGIN_ROOT}` es donde está instalado el plugin `metodologia`, en el Mac o en la nube).
 
 ## 0. Antes de empezar
 
 - Si el repo **no tiene `docs/tracking/SPECS.md`**, dilo y ofrece montar la plantilla de
-  tracking desde `~/Documents/src/Metodologia_Trabajo/tracking/plantilla/`
-  (siguiendo su `LEEME.md`). Sin tracking, no escribas specs sueltas.
+  tracking desde `${CLAUDE_PLUGIN_ROOT}/tracking/plantilla/`
+  (siguiendo `${CLAUDE_PLUGIN_ROOT}/tracking/LEEME.md`). Sin tracking, no escribas specs sueltas.
 - **¿Hace falta?** Si el cambio es pequeño o está bien entendido y el proyecto ya tiene su
   arquitectura y su CI documentadas, dilo y propón ir directo al código. Spec
   solo cuando hay que definir: varias piezas, alcance difuso o trabajo que se va a delegar.

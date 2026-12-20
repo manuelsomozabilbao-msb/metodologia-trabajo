@@ -37,8 +37,10 @@ trabajo nuevo, qué comprueba la CI y cómo se mantiene al día.
 1. Copia el contenido de `plantilla/` a la raíz del repo sin pisar nada: si ya hay `CLAUDE.md`
    o `docs/README.md`, fusiónalos a mano.
    ```bash
-   rsync -a --ignore-existing "$HOME/Documents/src/Metodologia_Trabajo/tracking/plantilla/" .
+   rsync -a --ignore-existing "<metodología>/tracking/plantilla/" .
    ```
+   `<metodología>` es este repo: en el Mac, su carpeta; desde las skills del plugin,
+   `${CLAUDE_PLUGIN_ROOT}`, que lo trae instalado (también en la nube).
 2. En `tests/docs/test_doc_links.py`, ajusta las carpetas de primer nivel de `_REPO_PATH`
    (`docs|src|scripts|tests`) y las exclusiones de `_EXCLUDED`.
 3. Copia el job de `ci/` que toque a `.gitlab-ci.yml` o `.github/workflows/`.

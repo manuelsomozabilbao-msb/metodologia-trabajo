@@ -1,7 +1,14 @@
 {
   "name": "metodologia",
-  "version": "0.3.0",
-  "description": "Mi metodología de trabajo con Claude Code: delegar (contrato del encargo + juez).",
-  "skills": ["./delegar"],
-  "agents": ["./delegar/agents/juez.md"]
+  "version": "0.4.0",
+  "description": "Mi metodología de trabajo con Claude Code: proyecto-nuevo, spec-plan, encargo y delegar (contrato + juez + guardia).",
+  "skills": [
+    "./delegar",
+    "./encargo",
+    "./spec-plan",
+    "./proyecto-nuevo"
+  ],
+  "agents": [
+    "./delegar/agents/juez.md"
+  ]
 }

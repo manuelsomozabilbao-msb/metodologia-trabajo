@@ -11,9 +11,9 @@ demuestra el trabajo**. Esta carpeta es la **fuente única** (repo privado
 | Pieza | Qué resuelve | Qué es | Dónde se instala | Qué la activa |
 |---|---|---|---|---|
 | [`tracking/`](tracking/LEEME.md) | El conocimiento y el trabajo pendiente del proyecto: docs, decisiones (T), acciones (F), ADRs, specs (P/S) y su CI | Plantilla de ficheros del repositorio | **Repositorio**: se copia la plantilla (tiene que estar ahí porque la CI corre ahí) | Que el repositorio lo lleve; su `CLAUDE.md` enruta. Se monta cuando lo pido; si un proyecto no lo tiene, Claude lo propone (regla en `~/.claude/CLAUDE.md`) |
-| [`spec-plan/`](spec-plan/SKILL.md) | Bajar una necesidad a plan (`P-n`) y specs (`S-n`) con criterios comprobables, y llevarlas hasta cerrarlas | Skill de Claude Code | **Usuario**: `~/.claude/skills/spec-plan` → enlace a esta carpeta | Invocarla. Solo cuando algo necesita definirse |
-| [`delegar/`](delegar/Readme.md) | Que una tarea bien definida (o una spec) la haga un agente solo hasta una PR en draft, revisada por un juez | Plugin `metodologia`: skill `/metodologia:delegar` (el contrato del encargo) + subagente `juez` | **Usuario**: plugin `metodologia@metodologia-trabajo`. En la nube, entorno `delegar`, cuyo script lo instala (ver `delegar/Readme.md`) | Decir "delega esto" en una sesión |
-| [`proyecto-nuevo/`](proyecto-nuevo/SKILL.md) | Arrancar un proyecto: carpeta + repo privado en GitHub + tracking con CI en verde | Skill de Claude Code | **Usuario**: `~/.claude/skills/proyecto-nuevo` → enlace a esta carpeta | Decir "empezamos el proyecto X" |
+| [`spec-plan/`](spec-plan/SKILL.md) | Bajar una necesidad a plan (`P-n`) y specs (`S-n`) con criterios comprobables, y llevarlas hasta cerrarlas | Skill del plugin `metodologia` (`/metodologia:spec-plan`) | **Usuario**: plugin `metodologia@metodologia-trabajo` | Invocarla. Solo cuando algo necesita definirse |
+| [`delegar/`](delegar/Readme.md) + [`encargo/`](encargo/SKILL.md) | Que una tarea bien definida (o una spec) la haga un agente solo hasta una PR en draft, revisada por un juez | Plugin `metodologia`: skill `encargo` (redacta y lanza), skill `/metodologia:delegar` (el contrato) + subagente `juez` + guardia (hook) | **Usuario**: plugin `metodologia@metodologia-trabajo`. En la nube, entorno `delegar`, cuyo script lo instala (ver `delegar/Readme.md`) | Decir "delega esto" en una sesión |
+| [`proyecto-nuevo/`](proyecto-nuevo/SKILL.md) | Arrancar un proyecto: carpeta + repo privado en GitHub + tracking con CI en verde | Skill del plugin `metodologia` (`/metodologia:proyecto-nuevo`) | **Usuario**: plugin `metodologia@metodologia-trabajo` | Decir "empezamos el proyecto X" |
 
 **Trabajo en paralelo** (antes, la pieza `tarea`): una sesión de la app de Claude Code en su
 propio worktree (o `claude --worktree <nombre>` en la terminal), con un `.worktreeinclude` en
@@ -40,18 +40,27 @@ sesión con worktree: "trabaja la S-n"  ──PR───────┘ los fic
 ## Instalación en una máquina nueva
 
 ```bash
-gh repo clone metodologia-trabajo "$HOME/Documents/src/Metodologia_Trabajo"
-M="$HOME/Documents/src/Metodologia_Trabajo"
-mkdir -p ~/.claude/skills ~/.claude/agents
-ln -s "$M/spec-plan" ~/.claude/skills/spec-plan
-ln -s "$M/proyecto-nuevo" ~/.claude/skills/proyecto-nuevo
-# delegar + juez: plugin "metodologia" (marketplace en este mismo repo)
+# Todo va en el plugin "metodologia" (marketplace en este mismo repo):
+# proyecto-nuevo, spec-plan, encargo, delegar, el juez, la guardia y la plantilla de tracking.
 claude plugin marketplace add manuelsomozabilbao-msb/metodologia-trabajo
 claude plugin install metodologia@metodologia-trabajo
-# tracking: nada en la máquina; se copia a cada repo (tracking/LEEME.md)
+# Para editar la metodología, el repo donde quieras (p. ej. ~/Documents/src/Metodologia_Trabajo).
+gh repo clone metodologia-trabajo "$HOME/Documents/src/Metodologia_Trabajo"
 ```
 
-Y en `~/.claude/CLAUDE.md`, la sección *Mi metodología de trabajo*.
+Necesita `python3` (la guardia). La primera vez que `spec-plan` o `proyecto-nuevo` lean la
+plantilla del plugin (está en `~/.claude/plugins/`, fuera del proyecto) Claude pedirá permiso de
+lectura: "permitir siempre". Y en `~/.claude/CLAUDE.md`, la sección *Mi metodología de
+trabajo*, ya sin la regla de "delega esto" (ahora es la skill `encargo`).
+
+**Desde la versión anterior (enlaces simbólicos):** borra los enlaces para no tener cada skill
+dos veces, y actualiza el plugin:
+
+```bash
+rm ~/.claude/skills/spec-plan ~/.claude/skills/proyecto-nuevo
+claude plugin marketplace update metodologia-trabajo
+claude plugin update metodologia@metodologia-trabajo
+```
 
 **GitHub:** Homebrew → `brew install gh` → `gh auth login -h github.com -p https -w -s workflow`
 → `gh auth setup-git`. Para sesiones en la nube, la app de Claude con acceso a todos los repos
@@ -81,3 +90,4 @@ Y en `~/.claude/CLAUDE.md`, la sección *Mi metodología de trabajo*.
 | 20 dic 2026 | **Verificación sin CI** (de la comparativa con `claude-code-best-practice`, `analisis/`): mis proyectos personales no tienen CI de tests, así que `delegar` ejecuta **siempre** el cambio (receta del proyecto, `/run` o `/verify`) y pasa `/simplify`; el juez exige **evidencia ejecutada** en los criterios de comportamiento; `proyecto-nuevo` crea la receta de arranque `.claude/skills/run-<nombre>/` (o una `F-n` si aún no hay qué ejecutar); `spec-plan` admite criterios comprobados con la receta. Arreglada la cabecera YAML de `spec-plan` (la `description` sin comillas no cargaba). La versión del trabajo (Copilot, L0–L3) se separa al repo `metodologia-trabajo-havas` |
 | 20 dic 2026 | **Test de cabeceras** (`tests/test_cabeceras.py` + workflow `cabeceras`): comprueba en cada push y PR que la cabecera YAML de cada skill y agente se lee, con `name` y `description` válidos, y que `plugin.json` y `marketplace.json` apuntan a ficheros que existen. Sale del error de `spec-plan`, que no cargaba sin avisar. Local: `python -m pytest -q tests` (pytest + pyyaml) |
 | 20 dic 2026 | **Guardia de delegar** (hook `PreToolUse` del plugin, `hooks/guardia.py`): en sesiones con la marca `metodologia-delegada` (la crea `delegar` en su §0) bloquea cambiar specs fuera de *Verification*, tocar CI / `.claude/` / `REVIEW.md` / `~/.claude`, push a la base o a `main`, push forzado, mergear, cambiar el entorno de la nube y tocar la marca. Sin marca no hace nada. 49 tests en `tests/test_guardia.py` y probada con Claude Code real. El workflow pasa a llamarse `tests`. Plugin 0.3.0 |
+| 20 dic 2026 | **Plugin completo** (0.4.0): `spec-plan` y `proyecto-nuevo` pasan al plugin (adiós a los enlaces en `~/.claude/skills/`) y citan la plantilla con `${CLAUDE_PLUGIN_ROOT}` en vez de la carpeta del Mac, así que funcionan también en la nube. Skill nueva **`encargo`**: la regla "delega esto" de `~/.claude/CLAUDE.md` pasa a skill (comprueba criterios, redacta, espera mi OK y lanza en la app o con `create_session` y el entorno `delegar`); versión sin niveles de la del trabajo. Tests: ninguna skill del plugin cita la carpeta del Mac y toda ruta `${CLAUDE_PLUGIN_ROOT}/…` existe |

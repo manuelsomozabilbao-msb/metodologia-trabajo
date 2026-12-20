@@ -66,7 +66,9 @@ sigue comprobando criterios y alcance después.
 
 ### Desde una sesión abierta (lo normal)
 
-Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto:
+Digo **"delega esto"** (o "delega la S-3"). Mi sesión, que tiene el contexto, usa la skill
+**`encargo`** (en el plugin desde el 20 dic; antes era una regla de `~/.claude/CLAUDE.md`, que
+en la nube no existe):
 
 1. Comprueba que salen 3–7 criterios comprobables **por el agente** (test, comando o salida de
    una ejecución). Si no, me lo dice y propone concretar o pasar por spec-plan.
