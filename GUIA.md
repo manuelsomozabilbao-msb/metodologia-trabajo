@@ -54,8 +54,9 @@ PR draft → CI (Auto-fix) → reviso y mergeo YO
 ### `proyecto-nuevo` (skill) ✅
 "Empezamos el proyecto X". Pregunta nombre, descripción y **ubicación** (propone según ámbito).
 Crea la carpeta, el **repo privado** en GitHub con rama **`main`**, borrar rama al mergear, un
-`.worktreeinclude` si hay `.env`, y el **tracking** con su CI. No da el proyecto por creado
-hasta ver el CI en verde. Para delegar en la nube no hay que configurar nada por repo: al crear
+`.worktreeinclude` si hay `.env`, la **receta de arranque** (`.claude/skills/run-<nombre>/`,
+para que `/run`, `/verify` y `delegar` sepan ejecutarlo) y el **tracking** con su CI. No da el
+proyecto por creado hasta ver el CI en verde. Para delegar en la nube no hay que configurar nada por repo: al crear
 la sesión se elige el entorno `delegar` y el repo de trabajo (ver *Nube* abajo).
 Variante **desde un repo existente** (p. ej. un framework): copia privada con `upstream` sin push,
 conserva su rama por defecto y fusiona el tracking respetando sus reglas y su CI.
@@ -93,8 +94,10 @@ Auto-fix, `/code-review`) y `delegar` es **el contrato** del encargo + el juez. 
 "delega esto", la sesión redacta el encargo con 3–7 criterios, **me lo enseña y espera mi OK**,
 y lo lanza (sesión de la app o nube). El agente **no puede escribir ni cambiar los criterios**:
 si están mal, se bloquea. Cada criterio lo tiene que poder comprobar el agente; lo que solo
-puedo comprobar yo va en una lista aparte de **verificación humana tras la PR**. Ciclo: código → tests → ejecución real (`verify`) → `/code-review` →
-juez de criterios y alcance (máx. 3 rondas) → PR draft con su verificación → yo apruebo.
+puedo comprobar yo va en una lista aparte de **verificación humana tras la PR**. Ciclo: código → tests (si los hay) → **ejecución real siempre** (receta del proyecto,
+`/run` o `/verify`) → `/code-review` → `/simplify` → juez de criterios y alcance, que exige
+evidencia ejecutada (máx. 3 rondas) → PR draft con su verificación → yo apruebo. Sin CI de
+tests en mis proyectos, ejecutar el cambio y el juez son la única red.
 
 ## 4. Lo que hay instalado en el Mac
 

@@ -354,7 +354,7 @@ juez de una ronda.
 
 1. **Cabecera de `spec-plan`** ✅ arreglada en esta rama. Falta un test que cargue el
    frontmatter de cada skill y agente.
-2. **Verificación sin CI** (10.1.1 y 10.1.2): receta `/run`-`/verify` por proyecto desde
+2. ✅ (20 dic, sin el job opcional de Actions) **Verificación sin CI** (10.1.1 y 10.1.2): receta `/run`-`/verify` por proyecto desde
    `proyecto-nuevo`, ejecución real siempre en `delegar`, juez que exige evidencia ejecutada.
    Sumar `/simplify` antes del juez (el `/go` de Boris).
 3. **Hooks en el plugin** (A1 y 10.1.3).

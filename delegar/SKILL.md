@@ -58,15 +58,26 @@ spec y úsalos así en el juez y en la descripción.
 
 ## 4. Verificar (lo barato primero)
 
-1. **Tests, linter y build**, lo que use el CI del repo, en local. Todo lo nuevo en verde; lo
-   que ya fallaba en §2 sigue documentado.
-2. **Ejecutar el cambio:** si el repo tiene una skill `verify` (en `.claude/skills/`), úsala.
-   Si no la tiene pero el cambio se puede ejercitar de verdad (arrancar el servicio, correr el
-   script o la rutina en seco, abrir la página), hazlo y guarda la salida. Si no se puede,
-   dilo en la descripción: "sin ejecución real".
+En mis proyectos personales no hay CI que pase tests: **lo que no compruebes aquí no lo
+comprueba nadie** antes de que yo lea la PR.
+
+1. **Tests, linter y build**, si el repo los tiene, en local. Todo lo nuevo en verde; lo que ya
+   fallaba en §2 sigue documentado.
+2. **Ejecutar el cambio, siempre.** Usa la receta de arranque del repo
+   (`.claude/skills/run-*/`, la crea `proyecto-nuevo`) con `/run` o `/verify`; si el repo no la
+   tiene, `/run` cae en los patrones de su tipo de proyecto, o lánzalo tú (arrancar el
+   servicio, correr el script en seco, abrir la página). Ejercita **lo que has cambiado** y
+   guarda la evidencia: el comando y su salida, la respuesta, una captura. Si falta la receta,
+   no la crees (es configuración del repo, ver *Nunca*): propónla en la PR.
+   Si un criterio de comportamiento no se puede ejecutar aquí, **bloquea** (§8) proponiendo
+   pasarlo a *Verificación humana*; no lo des por cumplido leyendo el código.
 3. **Revisión de bugs:** si `/code-review` está disponible, pásalo sobre tu diff con nivel
    `medium` y corrige los hallazgos *Important*. Los *Nit* no bloquean.
-4. Recorre los criterios uno a uno y apunta la evidencia de cada uno.
+4. **Limpieza:** si `/simplify` está disponible, pásalo y aplica solo lo que quede dentro del
+   alcance. Si cambia código, repite 1 y 2.
+5. Recorre los criterios uno a uno y apunta su **evidencia ejecutada**: comando y resultado,
+   test que corrió, captura. "El código lo hace" no es evidencia de un criterio de
+   comportamiento.
 
 **Tests inestables:** nunca los saltes, ni metas esperas, ni relances hasta verde. Busca la
 causa; si no la encuentras y el test no es tuyo, déjalo como está y documéntalo; si es tuyo,
@@ -94,8 +105,9 @@ El juez comprueba **criterios y alcance**; los bugs ya los ha buscado `/code-rev
 - **Descripción de la PR** (en español, breve):
   1. Qué se ha hecho, en 2–4 líneas.
   2. Criterios (copiados del encargo): ✅/❌ con su evidencia.
-  3. **Verificación:** qué se ejecutó de §4 — tests · `verify` o ejecución real · `/code-review`
-     · juez (veredicto y rondas). Lo que no se hizo, se dice ("ninguna" también vale).
+  3. **Verificación:** qué se ejecutó de §4 — tests · ejecución real (receta, comando y
+     resultado) · `/code-review` · `/simplify` · juez (veredicto y rondas). Lo que no se hizo,
+     se dice ("ninguna" también vale).
   4. **Verificación humana pendiente**, copiada del encargo (si la hay): lo que tiene que
      comprobar el usuario antes o después de mergear.
   5. Tests que ya fallaban, riesgos y lo que debería mirar el revisor.

@@ -59,7 +59,21 @@ mkdir -p .github/workflows && mv ci/docs-check.github-workflow.yml .github/workf
   Mira el código de salida de pytest (no lo pases por una tubería que lo oculte). Si falla,
   corrige antes de seguir.
 
-Commit: `Arranque del proyecto: README, .gitignore y metodología de tracking`.
+### Receta de arranque
+
+En mis proyectos personales no hay CI de tests: la forma de comprobar un cambio es
+**ejecutarlo**. Cada proyecto nace con una skill de proyecto que dice cómo, y que `/run`,
+`/verify` y `delegar` usan antes que sus patrones genéricos:
+`.claude/skills/run-<nombre>/SKILL.md`.
+
+- Si `/run-skill-generator` está disponible, úsala para generarla; si no, escríbela: cómo se
+  instalan las dependencias, cómo se arranca, cómo se comprueba que está vivo y **cómo se ve
+  el resultado** (URL y qué mirar, comando y salida esperada, captura).
+- Pruébala una vez de verdad (arranca y comprueba) antes del commit.
+- Si aún no hay nada que ejecutar (stack sin decidir o sin código), no la inventes: abre una
+  `F-n` "Receta de arranque cuando haya algo que ejecutar" en `FOLLOW_UPS.md`.
+
+Commit: `Arranque del proyecto: README, .gitignore, receta de arranque y metodología de tracking`.
 
 ## 3. Repo en GitHub
 
@@ -88,7 +102,7 @@ arranque). No des el proyecto por creado con la CI en rojo.
 Resumen breve al usuario:
 
 - Ruta local y enlace del repo.
-- Qué se ha montado (tracking + CI en verde, rama base `main`).
+- Qué se ha montado (tracking + CI en verde, receta de arranque o su `F-n`, rama base `main`).
 - Cómo empezar: una sesión de Claude Code en esa carpeta (con worktree si va a haber trabajo en
   paralelo), o seguir en la sesión actual con una rama.
 - **Recordatorio**, solo si quiere delegar en la nube: no hay que configurar nada por repo. Al
@@ -116,9 +130,12 @@ Cuando el proyecto nace de otro repo (p. ej. un framework que recomienda "copia 
 - El `docs-check.yml` se escribe al estilo de sus workflows (mismas acciones fijadas,
   `permissions: contents: read`).
 - Primeras entradas reales en `T-n`/`F-n` con lo que el usuario ya sabe que falta.
+- **Receta de arranque** a partir de cómo lo arranca el original (su README, `package.json`,
+  `Makefile`, `docker-compose`), probada una vez.
 
 ## Nunca
 
 - Sobrescribir una carpeta o un repo existentes.
 - Crear el repo público sin que lo pida.
 - Saltarse la verificación de tests o de CI.
+- Dar el proyecto por creado sin receta de arranque probada o su `F-n`.
