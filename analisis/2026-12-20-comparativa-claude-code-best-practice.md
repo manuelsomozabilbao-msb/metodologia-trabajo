@@ -352,8 +352,8 @@ juez son la única red. Por eso el personal debe ir en la dirección contraria a
 Fuera de este repo, al de trabajo: niveles L0–L3, "no repetir CI", `encargo` con niveles,
 juez de una ronda.
 
-1. **Cabecera de `spec-plan`** ✅ arreglada en esta rama. Falta un test que cargue el
-   frontmatter de cada skill y agente.
+1. ✅ **Cabecera de `spec-plan`** arreglada y **test de cabeceras** (`tests/test_cabeceras.py`,
+   workflow `cabeceras`), 20 dic.
 2. ✅ (20 dic, sin el job opcional de Actions) **Verificación sin CI** (10.1.1 y 10.1.2): receta `/run`-`/verify` por proyecto desde
    `proyecto-nuevo`, ejecución real siempre en `delegar`, juez que exige evidencia ejecutada.
    Sumar `/simplify` antes del juez (el `/go` de Boris).
