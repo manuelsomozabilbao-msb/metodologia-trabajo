@@ -127,7 +127,93 @@ el juez sigue mandando sobre el alcance.
   Mi `delegar` exige criterios cerrados, que es justo lo que los hace innecesarios.
 - **Cross-model como norma**: lo dejaría como opción dentro de M4, no como paso fijo.
 
-## 6. Resumen
+## 6. Lo que añade la rama `trabajo/copilot-2026-12-17`
+
+Revisada el 20 dic: copia de la versión del trabajo (Copilot + Claude Code, Windows, GitLab).
+Aporta justo lo que le falta a la versión de casa: **adaptar el agente a la tarea y al entorno**.
+
+### 6.1 Niveles L0–L3: la verificación proporcional al riesgo
+
+La versión de casa aplica a todo el mismo ciclo (tests base, suite local, `verify`,
+`/code-review`, juez de hasta 3 rondas). La del trabajo fija un **nivel según lo que toca el
+cambio**, y el nivel decide worktree, rama, tests, MR y juez:
+
+| Nivel | Qué toca | Worktree / rama | Tests | Juez |
+|---|---|---|---|---|
+| L0 Consulta | Nada del repo (solo lee) | No: informe en el mensaje | No | No |
+| L1 Herramienta | `scripts/`, `docs/`, `tests/` | Sí | Ejecución real del script | No |
+| L2 Producto | `src/` | Sí | Los que exige el repo, solo el fichero nuevo en local | No |
+| L3 Sensible | Escrituras a cuentas, contrato de API, esquema, CI, despliegue, secretos | Sí | Como L2 | Sí, 1 ronda, sin ejecutar tests |
+
+**Frente a la referencia:** ninguna de las 12 metodologías que lista gradúa la verificación por
+riesgo; todas aplican su ciclo entero o lo dejan a criterio. Los consejos más cercanos son
+"prototype > PRD" y ajustar el *effort*. Es lo más original de la rama y merece volver a casa.
+
+**Cómo encaja con Claude Code** (lo que la referencia documenta y la rama aún no usa): el nivel
+puede fijar también **modelo y esfuerzo**. `create_session` acepta `model` y `effort`, y los
+subagentes y skills los tienen en el frontmatter. Propuesta: L0 con `effort: low` (o el
+subagente `Explore`), L1–L2 por defecto y L3 con `effort: high` y juez con `model: opus`. En la
+nube, el L0 tampoco necesita rama: basta con sesión y respuesta.
+
+### 6.2 "No repetir CI"
+
+En local solo se ejecuta lo que CI no ve (la ejecución real) o el test recién escrito. Suite,
+tipos y `docs:check` los pasa el pipeline. Choca con la versión de casa (`delegar` §2 y §4.1:
+tests base y suite en local). Para casa es todavía más razonable: el CI de GitHub corre en la
+PR, Auto-fix o `/steward` corrigen sus fallos, y la sesión en la nube puede suscribirse a la
+actividad de la PR en vez de vigilarla. **Matiz:** en L3 el juez de casa sí ejecuta los tests de
+los criterios. Lo mantendría ahí, porque "ejecuta los tests relevantes; no te bastes con que
+existan" es lo que lo distingue de una lectura.
+
+### 6.3 `encargo` como skill (y no como regla en `~/.claude/CLAUDE.md`)
+
+En casa, "delega esto" es una regla del `CLAUDE.md` personal, que **no existe en la nube**. Una
+sesión en la nube puede lanzar otra (`create_session`) pero no sabe redactar el encargo. La
+rama lo resuelve con la skill `encargo`: entiende qué se pide, asigna nivel, redacta, espera el
+OK, lanza con `worktree` solo en L1–L3 y comprueba al final que se aplicó el nivel (ni un L3 sin
+juez ni un L0 con tests). Coincide con dos consejos de la referencia: "lo que haces a diario,
+conviértelo en skill" y "`CLAUDE.md` corto". **Va al plugin junto con A2.**
+
+### 6.4 Conocimiento del entorno escrito, "no lo descubras cada vez"
+
+`delegar` del trabajo tiene una sección *Entorno de esta máquina*: rutas, `uv`, TLS, qué tests
+fallan por el entorno y no por el cambio. Es exactamente la sección **Gotchas** de la
+referencia (A3) y el consejo de que "run the tests" funcione a la primera. En casa el
+equivalente es el entorno de la nube (`gh pr` bloqueado, ramas que no se pueden borrar, el
+script que debe fallar). Confirma A3 y le da forma: una sección por entorno.
+
+### 6.5 El juez lee las reglas duras del repo
+
+El juez del trabajo comprueba también el `AGENTS.md` de la base (reglas duras), y no solo
+`REVIEW.md`. La plantilla de casa ya tiene *Hard rules* en su `CLAUDE.md`, pero el juez no las
+mira. Cambio de una línea en `juez.md`.
+
+### 6.6 Error encontrado: la cabecera de `spec-plan` de casa no era YAML válido
+
+La rama lo avisaba y está comprobado con `yaml.safe_load`: la `description` llevaba `: ` sin
+comillas ("…bien entendidos: esos van…"). Según el cargador, eso deja la skill sin cargar o sin
+su descripción, y entonces no se activa hablando. **Arreglado en esta misma rama** (descripción
+entre comillas). Las otras tres cabeceras (`delegar`, `proyecto-nuevo`, `juez`) son válidas.
+Prevención barata: un test en este repo que cargue el frontmatter de cada `SKILL.md` y agente.
+
+### 6.7 Lo que no viene a casa
+
+GitLab (`glab`, `DELEGAR_MR.md` fuera del repo), ClickUp, PowerShell y rutas de Windows: son del
+trabajo. Tampoco "juez en una sola ronda": en casa las 3 rondas son baratas porque la sesión es
+desatendida.
+
+## 7. Prioridades revisadas (con la rama)
+
+1. ~~Cabecera rota de `spec-plan`~~ ✅ hecho. Añadir el test de frontmatter.
+2. **Niveles L0–L3 en `delegar`** + quitar de casa lo que repite CI (6.1, 6.2), con modelo y
+   esfuerzo por nivel.
+3. **Plugin completo** (A2 + 6.3): `spec-plan`, `proyecto-nuevo` y una skill `encargo`,
+   sin rutas de la máquina, para que todo funcione en la nube.
+4. **Hooks** (A1): los bloqueos deterministas, más estrictos en L3.
+5. **Gotchas por entorno** (A3 + 6.4) y juez con reglas duras (6.5).
+6. El resto de la sección 4 (M1–M5, B1–B5).
+
+## 8. Resumen
 
 | Área | Estado |
 |---|---|
@@ -138,6 +224,6 @@ el juez sigue mandando sobre el alcance.
 | **Distribución** (plugin, nube) | **A medias**: dos de las cuatro piezas no llegan a la nube |
 | Escritura de skills (gotchas, frontmatter, `!comando`) | Por detrás en detalles |
 | Planificación (rebanadas verticales, revisión del plan) | Bien, con dos mejoras pequeñas |
+| **Adaptar la verificación al riesgo** (L0–L3) | Resuelto en la rama del trabajo; falta traerlo a casa. La referencia no lo tiene |
 
-Siguiente paso propuesto: A1 + A2 + A3 como una spec en este repo, porque las tres afectan a lo
-que ya ha fallado en uso real (delegaciones en la nube).
+Siguiente paso: ver la sección 7 (prioridades revisadas con la rama `trabajo/copilot-2026-12-17`).

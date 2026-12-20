@@ -1,6 +1,6 @@
 ---
 name: spec-plan
-description: Baja una necesidad (prompt, tarea, idea) a un plan P-n y specs S-n con criterios de aceptación comprobables, y lleva su seguimiento en docs/tracking/SPECS.md hasta cerrarlas. Usar cuando el usuario pida "baja esto a plan/specs", "haz una spec", "planifica esto", "aprueba/verifica/cierra la spec S-n o el plan P-n", o antes de delegar una tarea a un agente. No usar para cambios pequeños o bien entendidos: esos van directos al código.
+description: 'Baja una necesidad (prompt, tarea, idea) a un plan P-n y specs S-n con criterios de aceptación comprobables, y lleva su seguimiento en docs/tracking/SPECS.md hasta cerrarlas. Usar cuando el usuario pida "baja esto a plan/specs", "haz una spec", "planifica esto", "aprueba/verifica/cierra la spec S-n o el plan P-n", o antes de delegar una tarea a un agente. No usar para cambios pequeños o bien entendidos: esos van directos al código.'
 ---
 
 # spec-plan
