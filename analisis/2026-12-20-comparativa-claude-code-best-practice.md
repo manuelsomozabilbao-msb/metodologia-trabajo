@@ -129,6 +129,12 @@ el juez sigue mandando sobre el alcance.
 
 ## 6. Lo que añade la rama `trabajo/copilot-2026-12-17`
 
+> **Nota (20 dic, tras dividir los repos):** las secciones 6, 7 y 9 se escribieron cuando había
+> un solo repo. Desde el 20 dic la versión del trabajo (Copilot + GitLab, niveles L0–L3) vive en
+> [`metodologia-trabajo-havas`](https://github.com/manuelsomozabilbao-msb/metodologia-trabajo-havas)
+> y este repo es solo el **personal** (Claude Code + GitHub, sin CI de tests). Lo que vale para el
+> personal está en las secciones 10 y 11.
+
 Revisada el 20 dic: copia de la versión del trabajo (Copilot + Claude Code, Windows, GitLab).
 Aporta justo lo que le falta a la versión de casa: **adaptar el agente a la tarea y al entorno**.
 
@@ -203,7 +209,7 @@ GitLab (`glab`, `DELEGAR_MR.md` fuera del repo), ClickUp, PowerShell y rutas de 
 trabajo. Tampoco "juez en una sola ronda": en casa las 3 rondas son baratas porque la sesión es
 desatendida.
 
-## 7. Prioridades revisadas (con la rama)
+## 7. Prioridades revisadas (con la rama) — sustituidas por la sección 11
 
 1. ~~Cabecera rota de `spec-plan`~~ ✅ hecho. Añadir el test de frontmatter.
 2. **Niveles L0–L3 en `delegar`** + quitar de casa lo que repite CI (6.1, 6.2), con modelo y
@@ -291,3 +297,70 @@ prueba lo que ha hecho** ni **con cuánta inteligencia**:
 aprobación del plan como contrato), pero ahorra en el sitio equivocado. Boris ahorra en
 proceso y nunca en verificación. La rama ahorra también en verificación en L2, que es donde
 está el código de producto.
+
+## 10. Un flujo real sin persona en el bucle (tweet de @verynormaldev, 18 dic 2026)
+
+[Tweet](https://x.com/verynormaldev/status/2134054182923489617): flujo con el que el agente abre
+**y mergea** PRs solo (16 PRs en un día, 96 en 10 días según él; es una sola persona y no se
+puede comprobar). App móvil, Claude como modelo, skills de terceros adaptadas.
+
+| # | Su flujo | Mi personal | Lectura |
+|---|---|---|---|
+| 1 | Conversa con la IA con `grill-with-docs`, `to-spec` y `to-tickets` (Matt Pocock): spec cerrada y partida en issues, una por PR | `spec-plan`: P-n → S-n en `SPECS.md`, una spec ≈ una PR | La misma idea; yo con ficheros validados en vez de issues |
+| 2 | Antes de programar aprueba de una vez lo que depende de él (textos, componentes, decisiones), y queda escrito | Aprobación de la spec, `T-n` que bloquean, OK al encargo | Igual: el agente nunca espera por mí a mitad |
+| 3 | Una issue por worktree, `/tdd` (tests primero); un **hook obliga a cargar una skill** según lo que se toca | `delegar` en su worktree, un test por criterio si el proyecto tiene tests | El hook que carga skills es nuevo para mí |
+| 4 | `/verify` propio: levanta la app, la recorre (Maestro), **capturas de antes y después**, revisa la base de datos; `/code-review` en paralelo | `verify` si el repo lo tiene; si no, ejecución real "si se puede" | **Lo que más le cambió el juego**, y donde más flojo estoy: depende de cada proyecto y nadie lo prepara |
+| 5 | PR con capturas y criterios; **el CI falla si falta la evidencia**; `/babysit-pr` | La PR declara criterios y verificación; nadie lo comprueba | Mi regla, hecha determinista |
+| 6 | Riesgo bajo/medio: mergea solo. **CI, hooks o migraciones: un hook lo bloquea** | Mergeo siempre yo | Bloqueo por zonas sensibles = A1 |
+| 7 | `/retro` al cerrar cada ticket; un error repetido se convierte en una PR que añade un **check automático** (`/correct`) | Registro de cambios del README, a mano | Lo de Boris (cada error al `CLAUDE.md`), pero acabando en un check |
+
+### 10.1 Qué significa para el personal, que no tiene CI de tests
+
+Sin CI que pase tests, **toda la verificación ocurre dentro de la sesión**: la ejecución real y el
+juez son la única red. Por eso el personal debe ir en la dirección contraria a "no repetir CI":
+
+1. **Cada proyecto con una forma de ejecutarse y verse.** Es su punto 4 y el consejo número uno
+   de Boris. Claude Code trae `/run` y `/verify`, y `run-skill-generator` guarda la receta de
+   arranque del proyecto en `.claude/skills/run-<proyecto>/`. Que **`proyecto-nuevo` la genere**
+   al arrancar (como hoy deja la CI de docs en verde) y que `delegar` la use siempre. Si un
+   cambio no se puede ejecutar, la PR lo dice y el juez lo tiene en cuenta.
+2. **Evidencia obligatoria.** Su CI falla si la PR no trae pruebas. En el personal lo más
+   barato es que **el juez dé `CAMBIOS` si un criterio no tiene evidencia ejecutada** (salida de
+   un comando, captura, test que corrió). Opcional y también barato: un job de GitHub Actions
+   que solo lee la descripción de las PR `delegada/*` y falla si faltan *Criterios* o
+   *Verificación* (no ejecuta tests, cuesta segundos).
+3. **Bloqueo determinista de zonas sensibles** (A1): hooks del plugin que en sesiones delegadas
+   impidan tocar `.github/workflows/`, `.claude/`, `REVIEW.md`, los criterios de la spec, y
+   hacer push a `main`.
+4. **Retro que acaba en un check, no en texto.** Al cerrar una delegación (o una spec), una
+   pregunta: ¿ha fallado algo que ya había fallado? Si sí, se convierte en un *Gotcha* de la
+   skill, un test de `tests/docs` o un hook. El registro del README ya tiene los primeros
+   candidatos: script del entorno que debe fallar, `gh pr` bloqueado en la nube, ramas que la
+   nube no puede borrar.
+
+### 10.2 Lo que no tomaría (todavía)
+
+- **Que el agente mergee solo.** Él lleva cientos de PRs construyendo esa confianza y lo dice
+  ("prefiero ir más despacio"). `delegar` está en 📝 con una delegación real. Primero
+  verificación, evidencia y hooks; el auto-merge, con historial.
+- **Issues de GitHub en vez de `SPECS.md`**: mi tracking validado por CI es mejor para mí.
+- **`/tdd` obligatorio**: en proyectos personales sin tests, la ejecución real aporta más que
+  escribir tests para cada cambio.
+
+## 11. Prioridades del personal (tras dividir los repos)
+
+Fuera de este repo, al de trabajo: niveles L0–L3, "no repetir CI", `encargo` con niveles,
+juez de una ronda.
+
+1. **Cabecera de `spec-plan`** ✅ arreglada en esta rama. Falta un test que cargue el
+   frontmatter de cada skill y agente.
+2. **Verificación sin CI** (10.1.1 y 10.1.2): receta `/run`-`/verify` por proyecto desde
+   `proyecto-nuevo`, ejecución real siempre en `delegar`, juez que exige evidencia ejecutada.
+   Sumar `/simplify` antes del juez (el `/go` de Boris).
+3. **Hooks en el plugin** (A1 y 10.1.3).
+4. **Plugin completo** (A2): `spec-plan` y `proyecto-nuevo` dentro, sin rutas del Mac. Y una
+   skill `encargo` **sin niveles** para que "delega esto" funcione también en la nube (hoy es
+   una regla de `~/.claude/CLAUDE.md`, que allí no existe).
+5. **Gotchas y retro** (A3 y 10.1.4).
+6. El resto: frontmatter (M1), `!comando` (M2), rebanadas verticales (M3), revisión del plan
+   (M4), squash (B1).
