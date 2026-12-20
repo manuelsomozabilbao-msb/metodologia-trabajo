@@ -1,10 +1,10 @@
-# Comprueba que las cabeceras de skills y agentes se pueden leer (tests/test_cabeceras.py).
-name: cabeceras
+# Tests del repo: cabeceras de skills y agentes (test_cabeceras.py) y guardia (test_guardia.py).
+name: tests
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  cabeceras:
+  tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

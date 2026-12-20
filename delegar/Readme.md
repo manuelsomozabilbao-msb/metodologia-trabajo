@@ -23,6 +23,35 @@ sesión** y los apruebo **yo** antes de lanzar; el agente delegado los copia, no
 los cambia. Si están mal, se bloquea. El juez lee la spec y `REVIEW.md` de la **rama base** y
 rechaza una rama que los toque.
 
+## Guardia: las prohibiciones las hace cumplir Claude Code, no el agente
+
+Desde el 20 dic el plugin trae un hook `PreToolUse` (`hooks/hooks.json` → `hooks/guardia.py`).
+Antes de cada edición, comando o cambio de entorno mira si la sesión es delegada (la marca
+`metodologia-delegada` que `delegar` crea en la carpeta de git, con la rama base). Si lo es,
+**bloquea**:
+
+| Qué | Ejemplo |
+|---|---|
+| Cambiar una spec o un plan fuera de *Verification* | Retocar un criterio para que pase |
+| Tocar CI, `.claude/`, `REVIEW.md` o la configuración de `~/.claude` | Reescribir un workflow |
+| Push a la base o a `main`/`master`, forzado (salvo `--force-with-lease`), borrar ramas protegidas | `git push origin HEAD:main` |
+| Mergear | `gh pr merge`, `gh api …/merge` |
+| Cambiar el entorno de la nube | `update_environment` |
+| Borrar o cambiar la marca | `rm .git/metodologia-delegada` |
+
+Sin marca no hace nada: cuando trabajo yo con Claude, no molesta. Por qué existe: el texto de
+la skill no bastó dos veces (14 dic: una sesión reescribió el script del entorno y otra abrió
+dominios). Lo de Bash es de mejor esfuerzo (busca patrones, no interpreta la shell); el juez
+sigue comprobando criterios y alcance después.
+
+- **Si el encargo pide tocar algo protegido** (p. ej. un workflow), la sesión se bloqueará: o
+  lo hago yo, o lanzo esa tarea sin `delegar`.
+- **Si la guardia falla** (error del script) en una sesión delegada, bloquea por seguridad.
+- Necesita `python3` en la máquina (en el Mac y en la nube lo hay).
+- Tests: `tests/test_guardia.py` (qué bloquea y qué deja pasar). Probada también con Claude
+  Code real y el plugin cargado (`--plugin-dir`): bloqueó un workflow y dejó crear un fichero
+  normal.
+
 ## ¿Delego o no?
 
 ```

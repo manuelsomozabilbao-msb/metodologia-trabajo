@@ -26,6 +26,18 @@ Trabaja en la rama que te dé la sesión; si estás en la rama por defecto, crea
 `delegada/<slug-corto>`. Tus notas (hallazgos, decisiones, propuestas) van en la descripción de
 la PR.
 
+**Marca de delegación**, lo primero, con la rama base del encargo:
+
+```bash
+printf 'base=%s\n' <rama-base> > "$(git rev-parse --absolute-git-dir)/metodologia-delegada"
+```
+
+Con ella activa la **guardia** del plugin (un hook): Claude Code bloquea, antes de que pase, lo
+que la lista *Nunca* prohíbe y se puede detectar (cambiar criterios, tocar CI o configuración,
+push a la base, push forzado, mergear, cambiar el entorno). Si te bloquea, no busques otro
+camino: si el encargo de verdad lo necesita, **bloquea** (§8) y explícalo. La marca no se borra
+ni se cambia.
+
 ## 1. Los criterios no son tuyos
 
 Los criterios de aceptación y el *fuera de alcance* son la vara con la que te van a medir: **no
@@ -135,6 +147,7 @@ están rotos de forma que no puedes verificar):
 - Mergear, aprobar tu propia PR ni cerrar issues.
 - Hacer push a la rama base ni a `main`/`master`, ni forzar el push (salvo
   `--force-with-lease` sobre tu propia rama tras un rebase).
+- Esquivar un bloqueo de la guardia por otro camino, o borrar o cambiar su marca.
 - Tocar otros worktrees, otros repos ni la configuración del repo (protecciones, secretos, CI,
   `REVIEW.md`, skills de verificación) salvo que el encargo lo pida expresamente.
 - Saltar, silenciar o relanzar hasta verde un test que falla.
