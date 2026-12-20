@@ -18,7 +18,7 @@ naturalidad desde la app de Claude Code. El detalle técnico de cada pieza está
 | Aprobar, verificar o cerrar un plan o una spec | "Aprueba la S-3" / "verifica la S-3" / "cierra el P-1" | `spec-plan` | 🧪 |
 | **Trabajar en paralelo**, cada cosa en su rama | Sesión nueva en la app con worktree · terminal: `claude --worktree <nombre>` | Claude Code | — |
 | Trabajar una spec concreta | En esa sesión: "trabaja la S-n" | spec-plan + Claude Code | 🧪 |
-| **Que un agente haga una tarea solo** hasta dejarme una PR | "Delega esto" / "delega la S-n" (lanza una sesión de la app con su worktree) | `delegar` + `juez` | 📝 |
+| **Que un agente haga una tarea solo** hasta dejarme una PR | "Delega esto" / "delega la S-n" (la skill `encargo` lo redacta, espera mi OK y lanza la sesión, en la app o en la nube) | `encargo` + `delegar` + `juez` | 📝 |
 | Delegar con el portátil cerrado | claude.ai/code / app móvil: *New session → Cloud*, entorno `delegar`, el repo de trabajo, mensaje `/metodologia:delegar <encargo>`. También desde otra sesión en la nube (herramienta de sesiones) | `delegar` + nube | ✅ (conexión, 14 dic) · 📝 (ciclo) |
 | Que alguien revise una rama contra sus criterios | "Juzga esta rama contra sus criterios" | `juez` | 📝 |
 | Buscar bugs en un diff | `/code-review` | Claude Code | — |
@@ -91,7 +91,7 @@ Para un cambio puntual en la sesión en curso basta una rama normal, sin worktre
 ### `delegar` + `juez` (plugin `metodologia`: skill + subagente) 📝
 **Reescrita el 9 dic; juez probado a mano (O2), sin delegaciones reales aún.** Claude Code hace de harness (sesiones con worktree, nube,
 Auto-fix, `/code-review`) y `delegar` es **el contrato** del encargo + el juez. Cuando digo
-"delega esto", la sesión redacta el encargo con 3–7 criterios, **me lo enseña y espera mi OK**,
+"delega esto", la skill **`encargo`** redacta el encargo con 3–7 criterios, **me lo enseña y espera mi OK**,
 y lo lanza (sesión de la app o nube). El agente **no puede escribir ni cambiar los criterios**:
 si están mal, se bloquea. Cada criterio lo tiene que poder comprobar el agente; lo que solo
 puedo comprobar yo va en una lista aparte de **verificación humana tras la PR**. Ciclo: código → tests (si los hay) → **ejecución real siempre** (receta del proyecto,
@@ -108,8 +108,7 @@ delegación; ver `delegar/Readme.md`.
 |---|---|
 | Fuente de todo | `~/Documents/src/Metodologia_Trabajo/` (esta carpeta), repo **público** `metodologia-trabajo` en GitHub (tiene que seguir público: el entorno `delegar` lo clona sin credenciales) |
 | Reglas para Claude | `~/.claude/CLAUDE.md` (sección *Mi metodología de trabajo*) |
-| Skills | `~/.claude/skills/` → `spec-plan`, `proyecto-nuevo` (enlaces a esta carpeta) |
-| Plugin `metodologia` | `delegar` + `juez` desde el marketplace `metodologia-trabajo` (este repo): `/metodologia:delegar`, `metodologia:juez`. Actualizar: `claude plugin marketplace update metodologia-trabajo` y `claude plugin update metodologia@metodologia-trabajo` |
+| Plugin `metodologia` | **Todo**: `proyecto-nuevo`, `spec-plan`, `encargo`, `delegar`, el juez, la guardia y la plantilla de tracking, desde el marketplace `metodologia-trabajo` (este repo): `/metodologia:spec-plan`, `/metodologia:delegar`, `metodologia:juez`… También en la nube (entorno `delegar`). Sin enlaces en `~/.claude/skills/`. Actualizar: `claude plugin marketplace update metodologia-trabajo` y `claude plugin update metodologia@metodologia-trabajo` |
 | GitHub | `gh` autenticado (cuenta `manuelsomozabilbao-msb`), git por HTTPS, identidad noreply |
 | Nube | App de Claude en GitHub con acceso a **todos** los repos (github.com/settings/installations): no hay que dar acceso repo a repo. Para delegar: entorno `delegar` (sin secretos) y **solo el repo de trabajo**, desde *New session → Cloud* o desde otra sesión en la nube. Su script clona `metodologia-trabajo` (público) si la sesión no lo trae, instala el plugin y **falla** si no puede (ver `delegar/Readme.md`). Si una delegación se hizo sin juez, se le pasa `metodologia:juez` desde el Mac antes del merge |
 | Repo de pruebas | `tarea-sandbox` (privado) |
