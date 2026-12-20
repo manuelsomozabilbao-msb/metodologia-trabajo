@@ -98,6 +98,9 @@ puedo comprobar yo va en una lista aparte de **verificación humana tras la PR**
 `/run` o `/verify`) → `/code-review` → `/simplify` → juez de criterios y alcance, que exige
 evidencia ejecutada (máx. 3 rondas) → PR draft con su verificación → yo apruebo. Sin CI de
 tests en mis proyectos, ejecutar el cambio y el juez son la única red.
+Lo prohibido (cambiar criterios, tocar CI o configuración, push a la base, mergear, cambiar el
+entorno) lo bloquea una **guardia** (hook del plugin) en cuanto la sesión lleva la marca de
+delegación; ver `delegar/Readme.md`.
 
 ## 4. Lo que hay instalado en el Mac
 
@@ -111,7 +114,7 @@ tests en mis proyectos, ejecutar el cambio y el juez son la única red.
 | Nube | App de Claude en GitHub con acceso a **todos** los repos (github.com/settings/installations): no hay que dar acceso repo a repo. Para delegar: entorno `delegar` (sin secretos) y **solo el repo de trabajo**, desde *New session → Cloud* o desde otra sesión en la nube. Su script clona `metodologia-trabajo` (público) si la sesión no lo trae, instala el plugin y **falla** si no puede (ver `delegar/Readme.md`). Si una delegación se hizo sin juez, se le pasa `metodologia:juez` desde el Mac antes del merge |
 | Repo de pruebas | `tarea-sandbox` (privado) |
 | Tests de tracking en local | Python 3.13 + pytest |
-| Test de cabeceras de este repo | `python -m pytest -q tests` (pytest + pyyaml); también en GitHub Actions (`cabeceras`) en cada push y PR. Tras tocar una skill o un agente |
+| Tests de este repo | `python -m pytest -q tests` (pytest + pyyaml): cabeceras de skills y agentes, y la guardia. También en GitHub Actions (`tests`) en cada push y PR |
 
 **Otras skills instaladas** (no son de la metodología): `html`, `html-plan`, `html-diagram`
 (páginas HTML, planes y diagramas), `find-skills` (buscar skills), `synced`.

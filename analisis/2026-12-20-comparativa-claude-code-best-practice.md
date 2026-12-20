@@ -357,7 +357,7 @@ juez de una ronda.
 2. ✅ (20 dic, sin el job opcional de Actions) **Verificación sin CI** (10.1.1 y 10.1.2): receta `/run`-`/verify` por proyecto desde
    `proyecto-nuevo`, ejecución real siempre en `delegar`, juez que exige evidencia ejecutada.
    Sumar `/simplify` antes del juez (el `/go` de Boris).
-3. **Hooks en el plugin** (A1 y 10.1.3).
+3. ✅ **Hooks en el plugin** (A1 y 10.1.3): guardia de delegar, 20 dic.
 4. **Plugin completo** (A2): `spec-plan` y `proyecto-nuevo` dentro, sin rutas del Mac. Y una
    skill `encargo` **sin niveles** para que "delega esto" funcione también en la nube (hoy es
    una regla de `~/.claude/CLAUDE.md`, que allí no existe).
